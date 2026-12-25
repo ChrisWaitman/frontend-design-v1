@@ -1,0 +1,257 @@
+[
+  {
+    "id": "juniper-downtown",
+    "code": "DEL-3001",
+    "name": "Downtown Market",
+    "accountType": "customer",
+    "accountId": "juniper-grocers",
+    "contactName": "Maya Chen",
+    "phone": "+1 (503) 555-0148",
+    "address": {
+      "street": "1840 SE Water Avenue",
+      "city": "Portland",
+      "region": "Oregon",
+      "postalCode": "97214",
+      "country": "United States"
+    },
+    "instructions": "Use the south receiving entrance before 10 a.m."
+  },
+  {
+    "id": "juniper-division",
+    "code": "DEL-3002",
+    "name": "Division Street Store",
+    "accountType": "customer",
+    "accountId": "juniper-grocers",
+    "contactName": "Riley James",
+    "phone": "+1 (503) 555-0160",
+    "address": {
+      "street": "2920 SE Division Street",
+      "city": "Portland",
+      "region": "Oregon",
+      "postalCode": "97202",
+      "country": "United States"
+    },
+    "instructions": "Deliver to the loading bay behind the store."
+  },
+  {
+    "id": "northline-ballard",
+    "code": "DEL-3003",
+    "name": "Ballard Flagship",
+    "accountType": "customer",
+    "accountId": "northline-market",
+    "contactName": "Elliot Brooks",
+    "phone": "+1 (206) 555-0192",
+    "address": {
+      "street": "5600 22nd Avenue NW",
+      "city": "Seattle",
+      "region": "Washington",
+      "postalCode": "98107",
+      "country": "United States"
+    },
+    "instructions": "Check in with the floor lead on arrival."
+  },
+  {
+    "id": "northline-fremont",
+    "code": "DEL-3004",
+    "name": "Fremont Receiving",
+    "accountType": "customer",
+    "accountId": "northline-market",
+    "contactName": "Sam Rivera",
+    "phone": "+1 (206) 555-0178",
+    "address": {
+      "street": "3501 Phinney Avenue N",
+      "city": "Seattle",
+      "region": "Washington",
+      "postalCode": "98103",
+      "country": "United States"
+    },
+    "instructions": "Pallet deliveries only; call 30 minutes ahead."
+  },
+  {
+    "id": "fieldwork-kitchen",
+    "code": "DEL-3005",
+    "name": "Townsend Kitchen",
+    "accountType": "customer",
+    "accountId": "fieldwork-provisions",
+    "contactName": "Noah Patel",
+    "phone": "+1 (415) 555-0127",
+    "address": {
+      "street": "65 Townsend Street",
+      "city": "San Francisco",
+      "region": "California",
+      "postalCode": "94107",
+      "country": "United States"
+    },
+    "instructions": "Use the service elevator for deliveries."
+  },
+  {
+    "id": "cedar-capitol",
+    "code": "DEL-3006",
+    "name": "Capitol Hill Shop",
+    "accountType": "customer",
+    "accountId": "cedar-and-stone",
+    "contactName": "Olivia Hart",
+    "phone": "+1 (303) 555-0176",
+    "address": {
+      "street": "1420 East 12th Avenue",
+      "city": "Denver",
+      "region": "Colorado",
+      "postalCode": "80218",
+      "country": "United States"
+    },
+    "instructions": "Receiving is currently paused; confirm before dispatch."
+  },
+  {
+    "id": "harvest-st-paul",
+    "code": "DEL-3007",
+    "name": "St. Paul Warehouse",
+    "accountType": "customer",
+    "accountId": "harvest-table",
+    "contactName": "Gabriel Foster",
+    "phone": "+1 (612) 555-0155",
+    "address": {
+      "street": "910 Raymond Avenue",
+      "city": "St. Paul",
+      "region": "Minnesota",
+      "postalCode": "55114",
+      "country": "United States"
+    },
+    "instructions": "Receiving hours are 6 a.m. to 2 p.m. Central."
+  },
+  {
+    "id": "sunday-east",
+    "code": "DEL-3008",
+    "name": "East Austin Shop",
+    "accountType": "customer",
+    "accountId": "sunday-provisions",
+    "contactName": "Lena Kim",
+    "phone": "+1 (512) 555-0113",
+    "address": {
+      "street": "3100 East Cesar Chavez Street",
+      "city": "Austin",
+      "region": "Texas",
+      "postalCode": "78702",
+      "country": "United States"
+    },
+    "instructions": "Leave refrigerated goods with the kitchen manager."
+  },
+  {
+    "id": "evergreen-river",
+    "code": "DEL-4001",
+    "name": "River Road Packing",
+    "accountType": "vendor",
+    "accountId": "evergreen-growers",
+    "contactName": "Sofia Martinez",
+    "phone": "+1 (541) 555-0180",
+    "address": {
+      "street": "4800 River Road",
+      "city": "Eugene",
+      "region": "Oregon",
+      "postalCode": "97404",
+      "country": "United States"
+    },
+    "instructions": "Pick up orders at the north dispatch door."
+  },
+  {
+    "id": "evergreen-valley",
+    "code": "DEL-4002",
+    "name": "Willamette Valley Cold Store",
+    "accountType": "vendor",
+    "accountId": "evergreen-growers",
+    "contactName": "Sofia Martinez",
+    "phone": "+1 (541) 555-0180",
+    "address": {
+      "street": "2200 Bailey Hill Road",
+      "city": "Eugene",
+      "region": "Oregon",
+      "postalCode": "97405",
+      "country": "United States"
+    },
+    "instructions": "Refrigerated collection by appointment only."
+  },
+  {
+    "id": "shoreline-fife",
+    "code": "DEL-4003",
+    "name": "Fife Distribution Centre",
+    "accountType": "vendor",
+    "accountId": "shoreline-paper",
+    "contactName": "Theo Wallace",
+    "phone": "+1 (253) 555-0170",
+    "address": {
+      "street": "1019 Alexander Avenue E",
+      "city": "Fife",
+      "region": "Washington",
+      "postalCode": "98424",
+      "country": "United States"
+    },
+    "instructions": "Use dock 4 for outbound order collection."
+  },
+  {
+    "id": "redwood-cotati",
+    "code": "DEL-4004",
+    "name": "Cotati Production Site",
+    "accountType": "vendor",
+    "accountId": "redwood-pantry",
+    "contactName": "Amara Lewis",
+    "phone": "+1 (707) 555-0128",
+    "address": {
+      "street": "7200 Redwood Drive",
+      "city": "Cotati",
+      "region": "California",
+      "postalCode": "94931",
+      "country": "United States"
+    },
+    "instructions": "Collection window is 8 a.m. to 3 p.m. Pacific."
+  },
+  {
+    "id": "alpine-bozeman",
+    "code": "DEL-4005",
+    "name": "Bozeman Mill",
+    "accountType": "vendor",
+    "accountId": "alpine-mill",
+    "contactName": "Wyatt Ross",
+    "phone": "+1 (406) 555-0164",
+    "address": {
+      "street": "1450 Mill Creek Road",
+      "city": "Bozeman",
+      "region": "Montana",
+      "postalCode": "59718",
+      "country": "United States"
+    },
+    "instructions": "Please confirm collection while the vendor account is on hold."
+  },
+  {
+    "id": "bluebird-boulder",
+    "code": "DEL-4006",
+    "name": "Boulder Beverage Works",
+    "accountType": "vendor",
+    "accountId": "bluebird-beverage",
+    "contactName": "Avery James",
+    "phone": "+1 (303) 555-0144",
+    "address": {
+      "street": "3250 Walnut Street",
+      "city": "Boulder",
+      "region": "Colorado",
+      "postalCode": "80301",
+      "country": "United States"
+    },
+    "instructions": "Return any reusable crates to the dispatch team."
+  },
+  {
+    "id": "stonepath-boise",
+    "code": "DEL-4007",
+    "name": "Boise Dairy Dispatch",
+    "accountType": "vendor",
+    "accountId": "stonepath-dairy",
+    "contactName": "Emery Patel",
+    "phone": "+1 (208) 555-0137",
+    "address": {
+      "street": "820 Farmstead Lane",
+      "city": "Boise",
+      "region": "Idaho",
+      "postalCode": "83716",
+      "country": "United States"
+    },
+    "instructions": "Cold-chain documentation is available at dispatch."
+  }
+]
