@@ -1,12 +1,12 @@
 import deliveryAddressRecords from './deliveryaddresses.json'
-import { customers, vendors } from './accounts'
+import { customers, vendors } from '../../accounts/data/accounts'
 import type {
   AccountType,
   Address,
   Customer,
   DeliveryAddress,
   Vendor,
-} from '../types/masterdata'
+} from '../../types'
 
 type Guard<T> = (value: unknown) => value is T
 
@@ -48,16 +48,20 @@ function isArrayOf<T>(value: unknown, guard: Guard<T>): value is T[] {
   return Array.isArray(value) && value.every(guard)
 }
 
-function parseDeliveryAddresses(value: unknown): DeliveryAddress[] {
+export function parseDeliveryAddresses(value: unknown): DeliveryAddress[] {
   if (!isArrayOf(value, isDeliveryAddress)) {
-    throw new Error('The delivery address JSON data does not match its expected shape.')
+    throw new Error(
+      'The delivery address JSON data does not match its expected shape.',
+    )
   }
 
   const ids = new Set<string>()
   const codes = new Set<string>()
   for (const deliveryAddress of value) {
     if (ids.has(deliveryAddress.id) || codes.has(deliveryAddress.code)) {
-      throw new Error(`Duplicate delivery address ID or code: ${deliveryAddress.code}.`)
+      throw new Error(
+        `Duplicate delivery address ID or code: ${deliveryAddress.code}.`,
+      )
     }
     ids.add(deliveryAddress.id)
     codes.add(deliveryAddress.code)
@@ -99,7 +103,9 @@ export function getDeliveryAddressOwner(
     }
   }
 
-  const account = vendors.find((vendor) => vendor.id === deliveryAddress.accountId)
+  const account = vendors.find(
+    (vendor) => vendor.id === deliveryAddress.accountId,
+  )
   if (!account) {
     throw new Error(
       `Delivery address references an unknown vendor account: ${deliveryAddress.accountId}.`,

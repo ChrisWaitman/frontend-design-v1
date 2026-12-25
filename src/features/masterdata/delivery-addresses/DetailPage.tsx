@@ -1,0 +1,198 @@
+import { Button, Link as MuiLink, Typography } from '@mui/material'
+import { ArrowLeft, MapPin, Phone, Store, Truck } from 'lucide-react'
+import { Link as RouterLink, useParams } from 'react-router-dom'
+import {
+  deliveryAddresses,
+  getDeliveryAddressOwner,
+} from './data/deliveryAddresses'
+import { masterdataClassNames as cx } from '../styles'
+import {
+  backButtonSx,
+  contactLinkSx,
+  contactPanelTitleSx,
+  detailPageTitleSx,
+  pageDescriptionSx,
+  relationshipHeadingSx,
+  sectionDescriptionSx,
+  sectionTitleSx,
+} from '../sx'
+
+export function DeliveryAddressDetailPage() {
+  const { id } = useParams()
+  const deliveryAddress = deliveryAddresses.find((record) => record.id === id)
+
+  if (!deliveryAddress) {
+    return (
+      <section className={cx('not-found-panel')}>
+        <Button
+          sx={{ ...backButtonSx, mb: 2 }}
+          component={RouterLink}
+          startIcon={<ArrowLeft aria-hidden="true" size={16} />}
+          to="/delivery-addresses"
+        >
+          Back to delivery addresses
+        </Button>
+        <Typography component="h1" sx={detailPageTitleSx}>
+          Delivery address not found
+        </Typography>
+        <Typography component="p" sx={pageDescriptionSx}>
+          This location is not in the example dataset.
+        </Typography>
+      </section>
+    )
+  }
+
+  const owner = getDeliveryAddressOwner(deliveryAddress)
+  const location = [
+    deliveryAddress.address.street,
+    `${deliveryAddress.address.city}, ${deliveryAddress.address.region} ${deliveryAddress.address.postalCode}`,
+    deliveryAddress.address.country,
+  ]
+  const OwnerIcon = owner.accountType === 'customer' ? Store : Truck
+
+  return (
+    <div className={cx('delivery-detail-page')}>
+      <Button
+        sx={backButtonSx}
+        component={RouterLink}
+        startIcon={<ArrowLeft aria-hidden="true" size={16} />}
+        to="/delivery-addresses"
+      >
+        All delivery addresses
+      </Button>
+
+      <section className={cx('detail-heading')}>
+        <div className={cx('detail-heading-main')}>
+          <span className={cx('detail-monogram')} aria-hidden="true">
+            <MapPin size={23} strokeWidth={1.8} />
+          </span>
+          <div>
+            <div className={cx('detail-identity')}>
+              <Typography component="h1" sx={detailPageTitleSx}>
+                {deliveryAddress.name}
+              </Typography>
+              <span className={cx('owner-type-label', 'owner-type-badge')}>
+                {owner.accountType} delivery location
+              </span>
+            </div>
+            <div className={cx('detail-meta')}>
+              <span className={cx('account-code')}>{deliveryAddress.code}</span>
+              <span className={cx('meta-divider')} aria-hidden="true" />
+              <span>Delivery address</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className={cx('delivery-detail-grid')}>
+        <section className={cx('detail-section')}>
+          <div className={cx('detail-section-heading')}>
+            <span className={cx('detail-section-icon')}>
+              <MapPin aria-hidden="true" size={17} />
+            </span>
+            <div>
+              <Typography component="h2" sx={sectionTitleSx}>
+                Delivery location
+              </Typography>
+              <Typography component="p" sx={sectionDescriptionSx}>
+                Receiving address and site instructions
+              </Typography>
+            </div>
+          </div>
+          <address className={cx('business-address')}>
+            {location.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
+          <div className={cx('delivery-instructions')}>
+            <span className={cx('property-label')}>Delivery instructions</span>
+            <p>
+              {deliveryAddress.instructions ||
+                'No delivery instructions provided.'}
+            </p>
+          </div>
+        </section>
+
+        <aside className={cx('detail-side-column')}>
+          <section className={cx('contact-panel')}>
+            <Typography component="h2" sx={contactPanelTitleSx}>
+              Delivery contact
+            </Typography>
+            <div className={cx('contact-person')}>
+              <span className={cx('contact-avatar')} aria-hidden="true">
+                {initials(deliveryAddress.contactName)}
+              </span>
+              <div>
+                <strong>{deliveryAddress.contactName}</strong>
+                <span>Receiving contact</span>
+              </div>
+            </div>
+            <div className={cx('contact-link-row')}>
+              <span className={cx('contact-link-icon')}>
+                <Phone aria-hidden="true" size={16} />
+              </span>
+              <MuiLink
+                href={`tel:${deliveryAddress.phone.replace(/[^\d+]/g, '')}`}
+                sx={contactLinkSx}
+              >
+                {deliveryAddress.phone}
+              </MuiLink>
+            </div>
+          </section>
+
+          <section className={cx('relationship-panel')}>
+            <div className={cx('relationship-panel-heading')}>
+              <OwnerIcon aria-hidden="true" size={18} />
+              <Typography component="h2" sx={relationshipHeadingSx}>
+                Linked {owner.accountType} account
+              </Typography>
+            </div>
+            <Typography
+              component="p"
+              sx={{
+                mt: 1.5,
+                mb: 1.875,
+                color: 'text.secondary',
+                fontSize: 11,
+                lineHeight: 1.65,
+              }}
+            >
+              This delivery address belongs to {owner.account.name}.
+            </Typography>
+            <MuiLink
+              component={RouterLink}
+              to={owner.path}
+              underline="none"
+              sx={{
+                display: 'inline-flex',
+                px: 1.25,
+                py: 0.875,
+                color: 'common.white',
+                bgcolor: 'primary.main',
+                borderRadius: 0.625,
+                fontSize: 10,
+                fontWeight: 700,
+                '&:hover': {
+                  color: 'common.white',
+                  bgcolor: 'primary.dark',
+                },
+              }}
+            >
+              View {owner.account.name}
+            </MuiLink>
+          </section>
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toLocaleUpperCase()
+}

@@ -1,6 +1,6 @@
 import customerRecords from './customers.json'
 import vendorRecords from './vendors.json'
-import type { AccountBase, Address, Customer, Vendor } from '../types/masterdata'
+import type { AccountBase, Address, Customer, Vendor } from '../../types'
 
 type Guard<T> = (value: unknown) => value is T
 
@@ -75,7 +75,9 @@ function parseAccounts<T>(
   typeName: string,
 ): T[] {
   if (!isArrayOf(value, guard)) {
-    throw new Error(`The ${typeName} JSON data does not match its expected shape.`)
+    throw new Error(
+      `The ${typeName} JSON data does not match its expected shape.`,
+    )
   }
   return value
 }
@@ -86,8 +88,4 @@ export const customers = parseAccounts<Customer>(
   'customer',
 )
 
-export const vendors = parseAccounts<Vendor>(
-  vendorRecords,
-  isVendor,
-  'vendor',
-)
+export const vendors = parseAccounts<Vendor>(vendorRecords, isVendor, 'vendor')

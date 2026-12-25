@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import {
   FormControl,
   InputAdornment,
@@ -17,13 +17,18 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, Search, Users, X } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
-import { customers, vendors } from '../data/accounts'
-import type {
-  AccountBase,
-  AccountStatus,
-  DirectoryKind,
-} from '../types/masterdata'
-import StatusBadge from '../components/StatusBadge'
+import { customers, vendors } from './data/accounts'
+import type { AccountBase, AccountStatus, DirectoryKind } from '../types'
+import { StatusBadge } from './StatusBadge'
+import { masterdataClassNames as cx } from '../styles'
+import {
+  directoryFilterSx,
+  directoryPageTitleSx,
+  directorySearchSx,
+  directoryTableSx,
+  pageDescriptionSx,
+  sectionKickerSx,
+} from '../sx'
 
 type StatusFilter = 'All accounts' | AccountStatus
 type SortField = 'name' | 'city' | 'status'
@@ -51,7 +56,7 @@ const currency = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 })
 
-function DirectoryPage({ kind }: DirectoryPageProps) {
+export function DirectoryPage({ kind }: DirectoryPageProps) {
   const isCustomer = kind === 'customers'
   const accounts = directoryAccounts[kind]
   const [query, setQuery] = useState('')
@@ -59,33 +64,33 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
   const [sortField, setSortField] = useState<SortField>('name')
   const [sortAscending, setSortAscending] = useState(true)
 
-  const filteredAccounts = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase()
-    return accounts
-      .filter((account) => {
-        const matchesQuery =
-          normalizedQuery.length === 0 ||
-          [
-            account.name,
-            account.code,
-            account.contactName,
-            account.email,
-            account.address.city,
-            account.address.region,
-            account.displayCategory,
-          ].some((value) => value.toLocaleLowerCase().includes(normalizedQuery))
-        const matchesStatus =
-          statusFilter === 'All accounts' || account.status === statusFilter
-        return matchesQuery && matchesStatus
-      })
-      .sort((first, second) => {
-        const firstValue = sortValue(first, sortField)
-        const secondValue = sortValue(second, sortField)
-        return firstValue.localeCompare(secondValue) * (sortAscending ? 1 : -1)
-      })
-  }, [accounts, query, sortAscending, sortField, statusFilter])
+  const normalizedQuery = query.trim().toLocaleLowerCase()
+  const filteredAccounts = accounts
+    .filter((account) => {
+      const matchesQuery =
+        normalizedQuery.length === 0 ||
+        [
+          account.name,
+          account.code,
+          account.contactName,
+          account.email,
+          account.address.city,
+          account.address.region,
+          account.displayCategory,
+        ].some((value) => value.toLocaleLowerCase().includes(normalizedQuery))
+      const matchesStatus =
+        statusFilter === 'All accounts' || account.status === statusFilter
+      return matchesQuery && matchesStatus
+    })
+    .sort((first, second) => {
+      const firstValue = sortValue(first, sortField)
+      const secondValue = sortValue(second, sortField)
+      return firstValue.localeCompare(secondValue) * (sortAscending ? 1 : -1)
+    })
 
-  const activeCount = accounts.filter((account) => account.status === 'Active').length
+  const activeCount = accounts.filter(
+    (account) => account.status === 'Active',
+  ).length
   const onHoldCount = accounts.length - activeCount
   const title = isCustomer ? 'Customers' : 'Vendors'
   const description = isCustomer
@@ -107,48 +112,70 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
   }
 
   return (
-    <div className="directory-page">
-      <div className="page-heading">
+    <div className={cx('directory-page')}>
+      <div className={cx('page-heading')}>
         <div>
-          <Typography component="p" className="section-kicker">Business directory</Typography>
-          <Typography component="h1" className="page-title">{title}</Typography>
-          <Typography component="p" className="page-description">
+          <Typography component="p" sx={sectionKickerSx}>
+            Business directory
+          </Typography>
+          <Typography component="h1" sx={directoryPageTitleSx}>
+            {title}
+          </Typography>
+          <Typography
+            component="p"
+            sx={{
+              ...pageDescriptionSx,
+              maxWidth: { xs: 270, sm: 'none' },
+            }}
+          >
             {description}
           </Typography>
         </div>
-        <div className="record-count">
-          <span className="record-count-icon"><Users aria-hidden="true" size={18} /></span>
-          <span><strong>{accounts.length}</strong> records</span>
+        <div className={cx('record-count')}>
+          <span className={cx('record-count-icon')}>
+            <Users aria-hidden="true" size={18} />
+          </span>
+          <span>
+            <strong>{accounts.length}</strong> records
+          </span>
         </div>
       </div>
 
-      <div className="directory-summary" aria-label={`${title} account totals`}>
-        <div className="summary-item">
-          <span className="summary-value">{accounts.length}</span>
-          <span className="summary-label">Total accounts</span>
+      <div
+        className={cx('directory-summary')}
+        aria-label={`${title} account totals`}
+      >
+        <div className={cx('summary-item')}>
+          <span className={cx('summary-value')}>{accounts.length}</span>
+          <span className={cx('summary-label')}>Total accounts</span>
         </div>
-        <div className="summary-item">
-          <span className="summary-value">{activeCount}</span>
-          <span className="summary-label">Active</span>
+        <div className={cx('summary-item')}>
+          <span className={cx('summary-value')}>{activeCount}</span>
+          <span className={cx('summary-label')}>Active</span>
         </div>
-        <div className="summary-item">
-          <span className="summary-value">{onHoldCount}</span>
-          <span className="summary-label">On hold</span>
+        <div className={cx('summary-item')}>
+          <span className={cx('summary-value')}>{onHoldCount}</span>
+          <span className={cx('summary-label')}>On hold</span>
         </div>
-        <div className="summary-aside">Across the Northwest network</div>
+        <div className={cx('summary-aside')}>Across the Northwest network</div>
       </div>
 
-      <section className="directory-panel" aria-label={`${title} directory`}>
-        <div className="directory-toolbar">
+      <section
+        className={cx('directory-panel')}
+        aria-label={`${title} directory`}
+      >
+        <div className={cx('directory-toolbar')}>
           <TextField
-            className="search-field"
+            sx={directorySearchSx}
             fullWidth
             onChange={(event) => handleSearchChange(event.target.value)}
             placeholder="Search name, contact, city or account ID"
             size="small"
             value={query}
             slotProps={{
-              htmlInput: { 'aria-label': `Search ${title.toLocaleLowerCase()}` },
+              htmlInput: {
+                'aria-label': `Search ${title.toLocaleLowerCase()}`,
+              },
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
@@ -159,7 +186,7 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
                   <InputAdornment position="end">
                     <button
                       aria-label="Clear search"
-                      className="clear-search"
+                      className={cx('clear-search')}
                       onClick={() => handleSearchChange('')}
                       type="button"
                     >
@@ -171,15 +198,17 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
             }}
           />
 
-          <FormControl className="filter-control" size="small">
+          <FormControl size="small" sx={directoryFilterSx}>
             <InputLabel id="status-filter-label">Status</InputLabel>
             <Select
               id="status-filter"
               label="Status"
               labelId="status-filter-label"
-              onChange={(event) =>
-                setStatusFilter(event.target.value as StatusFilter)
-              }
+              onChange={(event) => {
+                if (isStatusFilter(event.target.value)) {
+                  setStatusFilter(event.target.value)
+                }
+              }}
               value={statusFilter}
             >
               <MenuItem value="All accounts">All accounts</MenuItem>
@@ -189,14 +218,19 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
           </FormControl>
         </div>
 
-        <TableContainer className="directory-table-wrap">
-          <Table aria-label={`${title} records`} className="directory-table">
+        <TableContainer sx={{ overflowX: 'auto' }}>
+          <Table
+            aria-label={`${title} records`}
+            sx={directoryTableSx({ xs: 690, sm: 760 })}
+          >
             <TableHead>
               <TableRow>
                 <TableCell>
                   <TableSortLabel
                     active={sortField === 'name'}
-                    direction={sortField === 'name' && !sortAscending ? 'desc' : 'asc'}
+                    direction={
+                      sortField === 'name' && !sortAscending ? 'desc' : 'asc'
+                    }
                     onClick={() => changeSort('name')}
                   >
                     Account
@@ -205,18 +239,24 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
                 <TableCell>
                   <TableSortLabel
                     active={sortField === 'city'}
-                    direction={sortField === 'city' && !sortAscending ? 'desc' : 'asc'}
+                    direction={
+                      sortField === 'city' && !sortAscending ? 'desc' : 'asc'
+                    }
                     onClick={() => changeSort('city')}
                   >
                     Location
                   </TableSortLabel>
                 </TableCell>
                 <TableCell>{categoryLabel}</TableCell>
-                <TableCell>{isCustomer ? 'Annual spend' : 'YTD spend'}</TableCell>
+                <TableCell>
+                  {isCustomer ? 'Annual spend' : 'YTD spend'}
+                </TableCell>
                 <TableCell>
                   <TableSortLabel
                     active={sortField === 'status'}
-                    direction={sortField === 'status' && !sortAscending ? 'desc' : 'asc'}
+                    direction={
+                      sortField === 'status' && !sortAscending ? 'desc' : 'asc'
+                    }
                     onClick={() => changeSort('status')}
                   >
                     Status
@@ -230,31 +270,45 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
                 <TableRow hover key={account.id}>
                   <TableCell>
                     <RouterLink
-                      className="account-link"
+                      className={cx('account-link')}
                       to={`/${kind}/${account.id}`}
                     >
-                      <span className="account-name">{account.name}</span>
-                      <span className="account-subline">
-                        <span className="account-code">{account.code}</span>
-                        <span className="account-contact">{account.contactName}</span>
+                      <span className={cx('account-name')}>{account.name}</span>
+                      <span className={cx('account-subline')}>
+                        <span className={cx('account-code')}>
+                          {account.code}
+                        </span>
+                        <span className={cx('account-contact')}>
+                          {account.contactName}
+                        </span>
                       </span>
                     </RouterLink>
                   </TableCell>
                   <TableCell>
-                    <span className="location-primary">{account.address.city}</span>
-                    <span className="location-secondary">{account.address.region}</span>
+                    <span className={cx('location-primary')}>
+                      {account.address.city}
+                    </span>
+                    <span className={cx('location-secondary')}>
+                      {account.address.region}
+                    </span>
                   </TableCell>
                   <TableCell>
-                    <span className="classification-text">{account.displayCategory}</span>
+                    <span className={cx('classification-text')}>
+                      {account.displayCategory}
+                    </span>
                   </TableCell>
                   <TableCell>
-                    <span className="amount-value">{currency.format(account.displaySpend)}</span>
+                    <span className={cx('amount-value')}>
+                      {currency.format(account.displaySpend)}
+                    </span>
                   </TableCell>
-                  <TableCell><StatusBadge status={account.status} /></TableCell>
+                  <TableCell>
+                    <StatusBadge status={account.status} />
+                  </TableCell>
                   <TableCell>
                     <RouterLink
                       aria-label={`View ${account.name}`}
-                      className="row-action"
+                      className={cx('row-action')}
                       to={`/${kind}/${account.id}`}
                     >
                       <ArrowUpRight aria-hidden="true" size={16} />
@@ -264,13 +318,20 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
               ))}
               {filteredAccounts.length === 0 && (
                 <TableRow>
-                  <TableCell className="empty-table-cell" colSpan={6}>
-                    <div className="empty-state">
-                      <span className="empty-state-icon"><Search aria-hidden="true" size={20} /></span>
+                  <TableCell
+                    colSpan={6}
+                    sx={{ height: 235, textAlign: 'center' }}
+                  >
+                    <div className={cx('empty-state')}>
+                      <span className={cx('empty-state-icon')}>
+                        <Search aria-hidden="true" size={20} />
+                      </span>
                       <strong>No matching accounts</strong>
-                      <span>Try a different search or clear the status filter.</span>
+                      <span>
+                        Try a different search or clear the status filter.
+                      </span>
                       <button
-                        className="reset-filters"
+                        className={cx('reset-filters')}
                         onClick={() => {
                           setQuery('')
                           setStatusFilter('All accounts')
@@ -287,7 +348,7 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
           </Table>
         </TableContainer>
 
-        <div className="table-footer">
+        <div className={cx('table-footer')}>
           <span>
             Showing <strong>{filteredAccounts.length}</strong> of{' '}
             <strong>{accounts.length}</strong> {title.toLocaleLowerCase()}
@@ -299,11 +360,13 @@ function DirectoryPage({ kind }: DirectoryPageProps) {
   )
 }
 
+function isStatusFilter(value: string): value is StatusFilter {
+  return value === 'All accounts' || value === 'Active' || value === 'On hold'
+}
+
 function sortValue(account: AccountBase, field: SortField) {
   if (field === 'city') {
     return account.address.city.toLocaleLowerCase()
   }
   return account[field].toLocaleLowerCase()
 }
-
-export default DirectoryPage

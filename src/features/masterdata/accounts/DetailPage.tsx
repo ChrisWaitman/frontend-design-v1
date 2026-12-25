@@ -1,10 +1,4 @@
-import {
-  Button,
-  Link as MuiLink,
-  Tab,
-  Tabs,
-  Typography,
-} from '@mui/material'
+import { Button, Link as MuiLink, Tab, Tabs, Typography } from '@mui/material'
 import {
   ArrowLeft,
   CalendarDays,
@@ -20,11 +14,22 @@ import {
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
-import { customers, vendors } from '../data/accounts'
-import { deliveryAddresses } from '../data/deliveryAddresses'
-import DeliveryAddressList from '../components/DeliveryAddressList'
-import StatusBadge from '../components/StatusBadge'
-import type { AccountBase, DirectoryKind } from '../types/masterdata'
+import { customers, vendors } from './data/accounts'
+import { deliveryAddresses } from '../delivery-addresses/data/deliveryAddresses'
+import { DeliveryAddressList } from '../delivery-addresses/DeliveryAddressList'
+import { StatusBadge } from './StatusBadge'
+import type { AccountBase, DirectoryKind } from '../types'
+import { masterdataClassNames as cx } from '../styles'
+import {
+  backButtonSx,
+  contactLinkSx,
+  contactPanelTitleSx,
+  detailPageTitleSx,
+  pageDescriptionSx,
+  relationshipHeadingSx,
+  sectionDescriptionSx,
+  sectionTitleSx,
+} from '../sx'
 
 interface DetailPageProps {
   kind: DirectoryKind
@@ -47,7 +52,17 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 })
 
-function DetailPage({ kind }: DetailPageProps) {
+const accountTabSx = {
+  minHeight: 42,
+  px: 1.75,
+  color: 'text.secondary',
+  fontSize: 11,
+  fontWeight: 650,
+  textTransform: 'none',
+  '&.Mui-selected': { color: 'text.primary' },
+}
+
+export function DetailPage({ kind }: DetailPageProps) {
   const { id } = useParams()
   const isCustomer = kind === 'customers'
   const customerAccount = isCustomer
@@ -69,17 +84,19 @@ function DetailPage({ kind }: DetailPageProps) {
 
   if (!account) {
     return (
-      <section className="not-found-panel">
+      <section className={cx('not-found-panel')}>
         <Button
-          className="back-link"
+          sx={{ ...backButtonSx, mb: 2 }}
           component={RouterLink}
           startIcon={<ArrowLeft aria-hidden="true" size={16} />}
           to={listingPath}
         >
           Back to {kind}
         </Button>
-        <Typography component="h1" className="page-title">Account not found</Typography>
-        <Typography component="p" className="page-description">
+        <Typography component="h1" sx={detailPageTitleSx}>
+          Account not found
+        </Typography>
+        <Typography component="p" sx={pageDescriptionSx}>
           This {title.toLocaleLowerCase()} record is not in the example dataset.
         </Typography>
       </section>
@@ -89,13 +106,13 @@ function DetailPage({ kind }: DetailPageProps) {
   const location = [
     account.address.street,
     `${account.address.city}, ${account.address.region} ${account.address.postalCode}`,
-    account.address.country
+    account.address.country,
   ]
 
   return (
-    <div className="detail-page">
+    <div className={cx('detail-page')}>
       <Button
-        className="back-link"
+        sx={backButtonSx}
         component={RouterLink}
         startIcon={<ArrowLeft aria-hidden="true" size={16} />}
         to={listingPath}
@@ -103,24 +120,28 @@ function DetailPage({ kind }: DetailPageProps) {
         All {kind}
       </Button>
 
-      <section className="detail-heading">
-        <div className="detail-heading-main">
-          <span className="detail-monogram" aria-hidden="true">
+      <section className={cx('detail-heading')}>
+        <div className={cx('detail-heading-main')}>
+          <span className={cx('detail-monogram')} aria-hidden="true">
             {initials(account.name)}
           </span>
           <div>
-            <div className="detail-identity">
-              <Typography component="h1" className="page-title">{account.name}</Typography>
+            <div className={cx('detail-identity')}>
+              <Typography component="h1" sx={detailPageTitleSx}>
+                {account.name}
+              </Typography>
               <StatusBadge status={account.status} />
             </div>
-            <div className="detail-meta">
-              <span className="account-code">{account.code}</span>
-              <span className="meta-divider" aria-hidden="true" />
-              <span>{title} since {formatDate(account.createdAt)}</span>
+            <div className={cx('detail-meta')}>
+              <span className={cx('account-code')}>{account.code}</span>
+              <span className={cx('meta-divider')} aria-hidden="true" />
+              <span>
+                {title} since {formatDate(account.createdAt)}
+              </span>
             </div>
           </div>
         </div>
-        <div className="detail-updated">
+        <div className={cx('detail-updated')}>
           <CalendarDays aria-hidden="true" size={16} />
           <span>Last activity {formatDate(account.lastActivity)}</span>
         </div>
@@ -128,52 +149,64 @@ function DetailPage({ kind }: DetailPageProps) {
 
       <Tabs
         aria-label={`${title} information`}
-        className="account-tabs"
+        sx={{
+          minHeight: 42,
+          mb: 2.125,
+          borderBottom: 1,
+          borderColor: 'divider',
+          '& .MuiTabs-indicator': { height: 2, bgcolor: 'primary.main' },
+        }}
         onChange={(_, value: number) => setActiveTab(value)}
         value={activeTab}
       >
         <Tab
           aria-controls="account-overview-panel"
-          className="account-tab"
+          sx={accountTabSx}
           id="account-overview-tab"
           label="Overview"
         />
         <Tab
           aria-controls="account-delivery-addresses-panel"
-          className="account-tab"
+          sx={accountTabSx}
           id="account-delivery-addresses-tab"
-          label={(
-            <span className="tab-label">
+          label={
+            <span className={cx('tab-label')}>
               Delivery addresses
-              <span className="tab-count">{linkedAddresses.length}</span>
+              <span className={cx('tab-count')}>{linkedAddresses.length}</span>
             </span>
-          )}
+          }
         />
       </Tabs>
 
       <div
         aria-labelledby="account-overview-tab"
-        className="account-tab-panel"
+        className={cx('account-tab-panel')}
         id="account-overview-panel"
         role="tabpanel"
         hidden={activeTab !== 0}
       >
-        <div className="detail-columns">
-          <div className="detail-main-column">
-            <section className="detail-section">
-              <div className="detail-section-heading">
-                <span className="detail-section-icon"><ShoppingBag aria-hidden="true" size={17} /></span>
+        <div className={cx('detail-columns')}>
+          <div className={cx('detail-main-column')}>
+            <section className={cx('detail-section')}>
+              <div className={cx('detail-section-heading')}>
+                <span className={cx('detail-section-icon')}>
+                  <ShoppingBag aria-hidden="true" size={17} />
+                </span>
                 <div>
-                  <Typography component="h2" className="detail-section-title">Account profile</Typography>
-                  <Typography component="p" className="detail-section-description">
+                  <Typography component="h2" sx={sectionTitleSx}>
+                    Account profile
+                  </Typography>
+                  <Typography component="p" sx={sectionDescriptionSx}>
                     Commercial details and relationship information
                   </Typography>
                 </div>
               </div>
-              <div className="property-grid">
+              <div className={cx('property-grid')}>
                 {customerAccount ? (
                   <>
-                    <Property label="Customer segment">{customerAccount.segment}</Property>
+                    <Property label="Customer segment">
+                      {customerAccount.segment}
+                    </Property>
                     <Property label="Annual spend">
                       {currency.format(customerAccount.annualSpend)}
                     </Property>
@@ -186,7 +219,9 @@ function DetailPage({ kind }: DetailPageProps) {
                   </>
                 ) : vendorAccount ? (
                   <>
-                    <Property label="Vendor category">{vendorAccount.category}</Property>
+                    <Property label="Vendor category">
+                      {vendorAccount.category}
+                    </Property>
                     <Property label="Year-to-date spend">
                       {currency.format(vendorAccount.spendYearToDate)}
                     </Property>
@@ -198,32 +233,46 @@ function DetailPage({ kind }: DetailPageProps) {
                     </Property>
                   </>
                 ) : null}
-                <Property label="Payment terms">{account.paymentTerms}</Property>
-                <Property label="Relationship started">{formatDate(account.createdAt)}</Property>
+                <Property label="Payment terms">
+                  {account.paymentTerms}
+                </Property>
+                <Property label="Relationship started">
+                  {formatDate(account.createdAt)}
+                </Property>
               </div>
             </section>
 
-            <section className="detail-section">
-              <div className="detail-section-heading">
-                <span className="detail-section-icon"><MapPin aria-hidden="true" size={17} /></span>
+            <section className={cx('detail-section')}>
+              <div className={cx('detail-section-heading')}>
+                <span className={cx('detail-section-icon')}>
+                  <MapPin aria-hidden="true" size={17} />
+                </span>
                 <div>
-                  <Typography component="h2" className="detail-section-title">Billing address</Typography>
-                  <Typography component="p" className="detail-section-description">
+                  <Typography component="h2" sx={sectionTitleSx}>
+                    Billing address
+                  </Typography>
+                  <Typography component="p" sx={sectionDescriptionSx}>
                     Invoices and account statements are sent here
                   </Typography>
                 </div>
               </div>
-              <address className="business-address">
-                {location.map((line) => <span key={line}>{line}</span>)}
+              <address className={cx('business-address')}>
+                {location.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
               </address>
             </section>
           </div>
 
-          <aside className="detail-side-column">
-            <section className="contact-panel">
-              <Typography component="h2" className="contact-panel-title">Primary contact</Typography>
-              <div className="contact-person">
-                <span className="contact-avatar" aria-hidden="true">{initials(account.contactName)}</span>
+          <aside className={cx('detail-side-column')}>
+            <section className={cx('contact-panel')}>
+              <Typography component="h2" sx={contactPanelTitleSx}>
+                Primary contact
+              </Typography>
+              <div className={cx('contact-person')}>
+                <span className={cx('contact-avatar')} aria-hidden="true">
+                  {initials(account.contactName)}
+                </span>
                 <div>
                   <strong>{account.contactName}</strong>
                   <span>{title} contact</span>
@@ -247,21 +296,32 @@ function DetailPage({ kind }: DetailPageProps) {
               />
             </section>
 
-            <section className="relationship-panel">
-              <div className="relationship-panel-heading">
-                {isCustomer
-                  ? <ReceiptText aria-hidden="true" size={18} />
-                  : <Package aria-hidden="true" size={18} />}
-                <Typography component="h2" className="contact-panel-title">
+            <section className={cx('relationship-panel')}>
+              <div className={cx('relationship-panel-heading')}>
+                {isCustomer ? (
+                  <ReceiptText aria-hidden="true" size={18} />
+                ) : (
+                  <Package aria-hidden="true" size={18} />
+                )}
+                <Typography component="h2" sx={relationshipHeadingSx}>
                   {isCustomer ? 'Order relationship' : 'Supply relationship'}
                 </Typography>
               </div>
-              <Typography component="p" className="relationship-description">
+              <Typography
+                component="p"
+                sx={{
+                  mt: 1.5,
+                  mb: 1.875,
+                  color: 'text.secondary',
+                  fontSize: 11,
+                  lineHeight: 1.65,
+                }}
+              >
                 {isCustomer
                   ? 'A consistent partner in the Harbor Supply network.'
                   : 'A valued partner across the Northwest supply network.'}
               </Typography>
-              <div className="relationship-footer">
+              <div className={cx('relationship-footer')}>
                 <CreditCard aria-hidden="true" size={15} />
                 <span>{account.paymentTerms}</span>
               </div>
@@ -272,19 +332,21 @@ function DetailPage({ kind }: DetailPageProps) {
 
       <div
         aria-labelledby="account-delivery-addresses-tab"
-        className="account-tab-panel"
+        className={cx('account-tab-panel')}
         id="account-delivery-addresses-panel"
         role="tabpanel"
         hidden={activeTab !== 1}
       >
-        <section className="detail-section linked-address-section">
-          <div className="detail-section-heading">
-            <span className="detail-section-icon"><MapPin aria-hidden="true" size={17} /></span>
+        <section className={cx('detail-section', 'linked-address-section')}>
+          <div className={cx('detail-section-heading')}>
+            <span className={cx('detail-section-icon')}>
+              <MapPin aria-hidden="true" size={17} />
+            </span>
             <div>
-              <Typography component="h2" className="detail-section-title">
+              <Typography component="h2" sx={sectionTitleSx}>
                 Delivery addresses
               </Typography>
-              <Typography component="p" className="detail-section-description">
+              <Typography component="p" sx={sectionDescriptionSx}>
                 Receiving locations linked to {account.name}
               </Typography>
             </div>
@@ -298,9 +360,23 @@ function DetailPage({ kind }: DetailPageProps) {
 
 function Property({ label, children }: PropertyProps) {
   return (
-    <div className="property">
-      <Typography component="span" className="property-label">{label}</Typography>
-      <Typography component="span" className="property-value">{children}</Typography>
+    <div className={cx('property')}>
+      <Typography
+        component="span"
+        sx={{ color: 'text.secondary', fontSize: 10, fontWeight: 550 }}
+      >
+        {label}
+      </Typography>
+      <Typography
+        component="span"
+        sx={{
+          color: 'text.primary',
+          fontSize: { xs: 11, sm: 12 },
+          fontWeight: 650,
+        }}
+      >
+        {children}
+      </Typography>
     </div>
   )
 }
@@ -312,12 +388,18 @@ interface ContactLinkProps {
   external?: boolean
 }
 
-function ContactLink({ icon, href, label, external = false }: ContactLinkProps) {
+function ContactLink({
+  icon,
+  href,
+  label,
+  external = false,
+}: ContactLinkProps) {
   return (
-    <div className="contact-link-row">
-      <span className="contact-link-icon">{icon}</span>
+    <div className={cx('contact-link-row')}>
+      <span className={cx('contact-link-icon')}>{icon}</span>
       <MuiLink
         href={href}
+        sx={contactLinkSx}
         rel={external ? 'noreferrer' : undefined}
         target={external ? '_blank' : undefined}
       >
@@ -341,5 +423,3 @@ function formatDate(value: AccountBase['createdAt']) {
   const date = new Date(`${value}T12:00:00`)
   return Number.isNaN(date.getTime()) ? value : dateFormat.format(date)
 }
-
-export default DetailPage
