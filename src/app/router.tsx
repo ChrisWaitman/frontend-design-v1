@@ -30,6 +30,26 @@ const DeliveryAddressDetailPage = lazy(async () => {
   return { default: DetailPage }
 })
 
+const CustomerSalesInvoiceDirectoryPage = lazy(async () => {
+  const { DirectoryPage } = await import('../features/invoicing')
+  return { default: () => <DirectoryPage kind="customer-sales" /> }
+})
+
+const VendorInvoiceDirectoryPage = lazy(async () => {
+  const { DirectoryPage } = await import('../features/invoicing')
+  return { default: () => <DirectoryPage kind="vendor" /> }
+})
+
+const InvoiceDetailPage = lazy(async () => {
+  const { DetailPage } = await import('../features/invoicing')
+  return { default: DetailPage }
+})
+
+const UserAccountPage = lazy(async () => {
+  const { AccountPage } = await import('../features/profile')
+  return { default: AccountPage }
+})
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -52,6 +72,23 @@ export const router = createBrowserRouter([
         path: 'delivery-addresses/:id',
         element: <DeliveryAddressDetailPage />,
       },
+      {
+        path: 'invoicing/customer-sales-invoices',
+        element: <CustomerSalesInvoiceDirectoryPage />,
+      },
+      {
+        path: 'invoicing/customer-sales-invoices/:id',
+        element: <InvoiceDetailPage kind="customer-sales" />,
+      },
+      {
+        path: 'invoicing/vendor-invoices',
+        element: <VendorInvoiceDirectoryPage />,
+      },
+      {
+        path: 'invoicing/vendor-invoices/:id',
+        element: <InvoiceDetailPage kind="vendor" />,
+      },
+      { path: 'account', element: <UserAccountPage /> },
       { path: '*', element: <Navigate replace to="/customers" /> },
     ],
   },
