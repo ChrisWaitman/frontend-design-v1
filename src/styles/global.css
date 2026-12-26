@@ -1,0 +1,56 @@
+:root {
+  color: var(--mui-palette-text-primary);
+  background: var(--mui-palette-background-default);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-synthesis: none;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-ink: var(--mui-palette-secondary-main);
+  --color-teal: var(--mui-palette-primary-main);
+  --color-mist: var(--mui-palette-background-default);
+  --color-paper: var(--mui-palette-background-paper);
+  --color-slate: var(--mui-palette-text-secondary);
+  --color-line: var(--mui-palette-divider);
+  --color-white: var(--mui-palette-common-white);
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mui-palette-primary-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

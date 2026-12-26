@@ -16,11 +16,13 @@ npm run dev
 - `/delivery-addresses` — searchable, owner-filterable delivery location directory.
 - `/delivery-addresses/:id` — delivery details with a link to the owning account.
 
-Customer and vendor details include a Delivery addresses tab. Example records are stored in `src/data/customers.json`, `src/data/vendors.json`, and `src/data/deliveryaddresses.json`.
+Customer and vendor details include a Delivery addresses tab. Example records are stored in `src/features/masterdata/accounts/data/` and `src/features/masterdata/delivery-addresses/data/`.
 
 ## Checks
 
 ```sh
 npm run build
 npm run lint
+npm test
+npm run format:check
 ```
