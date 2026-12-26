@@ -17,6 +17,7 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, Search, Users, X } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
+import { sharedSearchSx } from '../../../components/sharedSx'
 import { customers, vendors } from './data/accounts'
 import type { AccountBase, AccountStatus, DirectoryKind } from '../types'
 import { StatusBadge } from './StatusBadge'
@@ -24,7 +25,6 @@ import { masterdataClassNames as cx } from '../styles'
 import {
   directoryFilterSx,
   directoryPageTitleSx,
-  directorySearchSx,
   directoryTableSx,
   pageDescriptionSx,
   sectionKickerSx,
@@ -166,7 +166,7 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
       >
         <div className={cx('directory-toolbar')}>
           <TextField
-            sx={directorySearchSx}
+            sx={sharedSearchSx}
             fullWidth
             onChange={(event) => handleSearchChange(event.target.value)}
             placeholder="Search name, contact, city or account ID"

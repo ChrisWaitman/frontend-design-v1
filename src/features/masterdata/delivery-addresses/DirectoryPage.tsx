@@ -17,6 +17,7 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, MapPin, Search, X } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
+import { sharedSearchSx } from '../../../components/sharedSx'
 import {
   deliveryAddresses,
   getDeliveryAddressOwner,
@@ -26,7 +27,6 @@ import { masterdataClassNames as cx } from '../styles'
 import {
   directoryFilterSx,
   directoryPageTitleSx,
-  directorySearchSx,
   directoryTableSx,
   pageDescriptionSx,
   sectionKickerSx,
@@ -152,7 +152,7 @@ export function DeliveryAddressDirectoryPage() {
         <div className={cx('directory-toolbar')}>
           <TextField
             fullWidth
-            sx={directorySearchSx}
+            sx={sharedSearchSx}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search location, account, city or contact"
             size="small"

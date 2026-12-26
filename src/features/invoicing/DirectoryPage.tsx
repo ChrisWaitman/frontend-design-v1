@@ -7,6 +7,7 @@ import {
   Typography,
 } from '@mui/material'
 import { FileText, Search } from 'lucide-react'
+import { sharedSearchSx } from '../../components/sharedSx'
 import { InvoiceList } from './InvoiceList'
 import { customerSalesInvoices, vendorInvoices } from './data/invoices'
 import type { InvoiceKind, InvoiceRecord } from './types'
@@ -119,10 +120,7 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
             placeholder="Search invoice, account or status"
             size="small"
             value={query}
-            sx={{
-              maxWidth: { xs: 'none', sm: 410 },
-              '& .MuiOutlinedInput-root': { fontSize: 12 },
-            }}
+            sx={sharedSearchSx}
             slotProps={{
               htmlInput: {
                 'aria-label': `Search ${title.toLocaleLowerCase()}`,

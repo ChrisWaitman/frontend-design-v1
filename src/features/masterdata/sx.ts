@@ -83,29 +83,12 @@ export const contactLinkSx: SxProps<Theme> = {
   '&:hover': { color: 'primary.main' },
 }
 
-export const directorySearchSx: SxProps<Theme> = {
-  width: '100%',
-  maxWidth: { xs: 'none', sm: 410 },
-  '& .MuiOutlinedInput-root': {
-    color: 'text.primary',
-    bgcolor: 'common.white',
-    borderRadius: 0.75,
-    fontSize: 12,
-  },
-  '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' },
-  '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'primary.light',
-  },
-  '& .MuiInputAdornment-root': { color: 'text.secondary' },
-  '& input::placeholder': { color: 'text.secondary', opacity: 1 },
-}
-
 export const directoryFilterSx: SxProps<Theme> = {
   width: { xs: '100%', sm: 'auto' },
   minWidth: { xs: 0, sm: 142 },
   '& .MuiOutlinedInput-root': {
     color: 'text.primary',
-    bgcolor: 'common.white',
+    //bgcolor: 'common.white',
     borderRadius: 0.75,
     fontSize: 12,
   },
