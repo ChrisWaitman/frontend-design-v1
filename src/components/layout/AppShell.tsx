@@ -1,6 +1,15 @@
-import { Box } from '@mui/material'
-import { Building2, MapPin, Truck, Warehouse } from 'lucide-react'
+import { Box, IconButton, Tooltip } from '@mui/material'
+import {
+  Building2,
+  FileText,
+  MapPin,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Truck,
+  Warehouse,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 interface NavigationItem {
@@ -9,25 +18,65 @@ interface NavigationItem {
   icon: LucideIcon
 }
 
-const navigation: NavigationItem[] = [
-  { label: 'Customers', to: '/customers', icon: Building2 },
-  { label: 'Vendors', to: '/vendors', icon: Truck },
-  { label: 'Delivery addresses', to: '/delivery-addresses', icon: MapPin },
+interface NavigationGroup {
+  label: string
+  ariaLabel: string
+  items: NavigationItem[]
+}
+
+const navigationGroups: NavigationGroup[] = [
+  {
+    label: 'Workspace',
+    ariaLabel: 'Master data',
+    items: [
+      { label: 'Customers', to: '/customers', icon: Building2 },
+      { label: 'Vendors', to: '/vendors', icon: Truck },
+      { label: 'Delivery addresses', to: '/delivery-addresses', icon: MapPin },
+    ],
+  },
+  {
+    label: 'Invoicing',
+    ariaLabel: 'Invoicing',
+    items: [
+      {
+        label: 'Customer Sales Invoices',
+        to: '/invoicing/customer-sales-invoices',
+        icon: FileText,
+      },
+      {
+        label: 'Vendor Invoices',
+        to: '/invoicing/vendor-invoices',
+        icon: FileText,
+      },
+    ],
+  },
 ]
+
+const sidebarStorageKey = 'harbor-supply-sidebar-collapsed'
 
 export function AppShell() {
   const location = useLocation()
-  const pageName = location.pathname.startsWith('/delivery-addresses')
-    ? 'Delivery addresses'
-    : location.pathname.startsWith('/vendors')
-      ? 'Vendors'
-      : 'Customers'
+  const [isSidebarCollapsed, setSidebarCollapsed] = useState(
+    () => window.localStorage.getItem(sidebarStorageKey) === 'true',
+  )
+  const isInvoicing = location.pathname.startsWith('/invoicing')
+  const pageName = location.pathname.startsWith(
+    '/invoicing/customer-sales-invoices',
+  )
+    ? 'Customer Sales Invoices'
+    : location.pathname.startsWith('/invoicing/vendor-invoices')
+      ? 'Vendor Invoices'
+      : location.pathname.startsWith('/delivery-addresses')
+        ? 'Delivery addresses'
+        : location.pathname.startsWith('/vendors')
+          ? 'Vendors'
+          : 'Customers'
 
   return (
     <Box
       sx={(theme) => ({
         display: 'grid',
-        gridTemplateColumns: '244px minmax(0, 1fr)',
+        gridTemplateColumns: `${isSidebarCollapsed ? 76 : 244}px minmax(0, 1fr)`,
         minHeight: '100vh',
         [theme.breakpoints.down(780)]: {
           display: 'flex',
@@ -44,7 +93,7 @@ export function AppShell() {
           height: '100vh',
           flexDirection: 'column',
           pt: 3.25,
-          px: 2.125,
+          px: isSidebarCollapsed ? 1 : 2.125,
           pb: 2.25,
           bgcolor: 'background.paper',
           borderRight: 1,
@@ -68,8 +117,9 @@ export function AppShell() {
           sx={(theme) => ({
             display: 'flex',
             alignItems: 'center',
-            gap: 1.5,
-            px: 1,
+            justifyContent: isSidebarCollapsed ? 'center' : 'flex-start',
+            gap: isSidebarCollapsed ? 0 : 1.5,
+            px: isSidebarCollapsed ? 0 : 1,
             color: 'inherit',
             textDecoration: 'none',
             [theme.breakpoints.down(780)]: { p: 0 },
@@ -97,7 +147,12 @@ export function AppShell() {
           </Box>
           <Box
             component="span"
-            sx={{ display: 'flex', minWidth: 0, flexDirection: 'column' }}
+            sx={(theme) => ({
+              display: isSidebarCollapsed ? 'none' : 'flex',
+              minWidth: 0,
+              flexDirection: 'column',
+              [theme.breakpoints.down(780)]: { display: 'flex' },
+            })}
           >
             <Box
               component="span"
@@ -126,85 +181,171 @@ export function AppShell() {
 
         <Box
           sx={(theme) => ({
-            mt: 5.375,
-            mr: 1.25,
-            mb: 1.375,
-            ml: 1.25,
-            color: 'text.secondary',
-            fontSize: 11,
-            fontWeight: 700,
+            display: 'flex',
+            justifyContent: isSidebarCollapsed ? 'center' : 'flex-end',
+            mt: 2,
             [theme.breakpoints.down(780)]: { display: 'none' },
           })}
         >
-          Workspace
+          <Tooltip
+            placement="right"
+            title={
+              isSidebarCollapsed ? 'Expand navigation' : 'Collapse navigation'
+            }
+          >
+            <IconButton
+              aria-label={
+                isSidebarCollapsed ? 'Expand navigation' : 'Collapse navigation'
+              }
+              aria-expanded={!isSidebarCollapsed}
+              onClick={() => {
+                const nextCollapsed = !isSidebarCollapsed
+                window.localStorage.setItem(
+                  sidebarStorageKey,
+                  String(nextCollapsed),
+                )
+                setSidebarCollapsed(nextCollapsed)
+              }}
+              size="small"
+              sx={{ color: 'text.secondary' }}
+            >
+              {isSidebarCollapsed ? (
+                <PanelLeftOpen aria-hidden="true" size={18} />
+              ) : (
+                <PanelLeftClose aria-hidden="true" size={18} />
+              )}
+            </IconButton>
+          </Tooltip>
         </Box>
+
         <Box
-          component="nav"
-          aria-label="Master data"
           sx={(theme) => ({
-            display: 'grid',
-            gap: 0.625,
+            display: 'flex',
+            flexDirection: 'column',
             [theme.breakpoints.down(780)]: {
-              display: 'flex',
+              flexDirection: 'row',
               gap: 0.375,
-              mt: 1.625,
+              overflowX: 'auto',
             },
           })}
         >
-          {navigation.map(({ label, to, icon: Icon }) => (
+          {navigationGroups.map(({ label, ariaLabel, items }, groupIndex) => (
             <Box
-              component={NavLink}
+              key={ariaLabel}
               sx={(theme) => ({
-                display: 'flex',
-                minHeight: 42,
-                alignItems: 'center',
-                gap: 1.5,
-                px: 1.375,
-                color: 'text.secondary',
-                borderRadius: 1,
-                fontSize: 13,
-                fontWeight: 600,
-                textDecoration: 'none',
-                transition: theme.transitions.create(
-                  ['color', 'background-color'],
-                  {
-                    duration: theme.transitions.duration.shorter,
-                  },
-                ),
-                '&:hover': {
-                  color: 'text.primary',
-                  bgcolor: 'action.hover',
-                },
-                '&[aria-current="page"]': {
-                  color: 'text.primary',
-                  bgcolor: 'action.selected',
-                  '&::before': {
-                    width: 3,
-                    height: 20,
-                    ml: -1.375,
-                    bgcolor: 'primary.main',
-                    borderRadius: '0 3px 3px 0',
-                    content: '""',
-                  },
-                  '& svg': { ml: -0.375, color: 'primary.main' },
-                },
+                mt: groupIndex === 0 ? 2 : 2.25,
                 [theme.breakpoints.down(780)]: {
-                  minHeight: 40,
-                  px: 1.5,
-                  '&[aria-current="page"]::before': {
-                    width: 'auto',
-                    height: 2,
-                    alignSelf: 'stretch',
-                    m: 'auto 0 -1px -12px',
-                    borderRadius: '2px 2px 0 0',
-                  },
+                  display: 'contents',
+                  mt: 0,
                 },
               })}
-              key={to}
-              to={to}
             >
-              <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
-              <span>{label}</span>
+              <Box
+                sx={(theme) => ({
+                  display: isSidebarCollapsed ? 'none' : 'block',
+                  mr: 1.25,
+                  mb: 1.375,
+                  ml: 1.25,
+                  color: 'text.secondary',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  [theme.breakpoints.down(780)]: { display: 'none' },
+                })}
+              >
+                {label}
+              </Box>
+              <Box
+                component="nav"
+                aria-label={ariaLabel}
+                sx={(theme) => ({
+                  display: 'grid',
+                  gap: 0.625,
+                  [theme.breakpoints.down(780)]: {
+                    display: 'flex',
+                    gap: 0.375,
+                    mt: 1.625,
+                    overflowX: 'auto',
+                  },
+                })}
+              >
+                {items.map(({ label: itemLabel, to, icon: Icon }) => (
+                  <Tooltip
+                    key={to}
+                    placement="right"
+                    title={isSidebarCollapsed ? itemLabel : ''}
+                  >
+                    <Box
+                      aria-label={itemLabel}
+                      component={NavLink}
+                      sx={(theme) => ({
+                        display: 'flex',
+                        minHeight: 42,
+                        alignItems: 'center',
+                        justifyContent: isSidebarCollapsed
+                          ? 'center'
+                          : 'flex-start',
+                        gap: 1.5,
+                        px: isSidebarCollapsed ? 0 : 1.375,
+                        color: 'text.secondary',
+                        borderRadius: 1,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                        transition: theme.transitions.create(
+                          ['color', 'background-color'],
+                          {
+                            duration: theme.transitions.duration.shorter,
+                          },
+                        ),
+                        '&:hover': {
+                          color: 'text.primary',
+                          bgcolor: 'action.hover',
+                        },
+                        '&[aria-current="page"]': {
+                          color: 'text.primary',
+                          bgcolor: 'action.selected',
+                          '&::before': {
+                            width: 3,
+                            height: 20,
+                            ml: -1.375,
+                            bgcolor: 'primary.main',
+                            borderRadius: '0 3px 3px 0',
+                            content: '""',
+                          },
+                          '& svg': { ml: -0.375, color: 'primary.main' },
+                        },
+                        [theme.breakpoints.down(780)]: {
+                          minHeight: 40,
+                          flex: '0 0 auto',
+                          justifyContent: 'flex-start',
+                          gap: 1.5,
+                          px: 1.5,
+                          whiteSpace: 'nowrap',
+                          '&[aria-current="page"]::before': {
+                            width: 'auto',
+                            height: 2,
+                            alignSelf: 'stretch',
+                            m: 'auto 0 -1px -12px',
+                            borderRadius: '2px 2px 0 0',
+                          },
+                        },
+                      })}
+                      to={to}
+                    >
+                      <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
+                      <Box
+                        component="span"
+                        sx={(theme) => ({
+                          display: isSidebarCollapsed ? 'none' : 'inline',
+                          [theme.breakpoints.down(780)]: { display: 'inline' },
+                        })}
+                      >
+                        {itemLabel}
+                      </Box>
+                    </Box>
+                  </Tooltip>
+                ))}
+              </Box>
             </Box>
           ))}
         </Box>
@@ -213,10 +354,11 @@ export function AppShell() {
           sx={(theme) => ({
             display: 'flex',
             alignItems: 'center',
-            gap: 1.25,
+            justifyContent: isSidebarCollapsed ? 'center' : 'flex-start',
+            gap: isSidebarCollapsed ? 0 : 1.25,
             mt: 'auto',
             pt: 1.75,
-            px: 0.75,
+            px: isSidebarCollapsed ? 0 : 0.75,
             pb: 0.25,
             borderTop: 1,
             borderColor: 'divider',
@@ -243,7 +385,12 @@ export function AppShell() {
           </Box>
           <Box
             component="span"
-            sx={{ display: 'flex', minWidth: 0, flexDirection: 'column' }}
+            sx={(theme) => ({
+              display: isSidebarCollapsed ? 'none' : 'flex',
+              minWidth: 0,
+              flexDirection: 'column',
+              [theme.breakpoints.down(780)]: { display: 'flex' },
+            })}
           >
             <Box
               component="strong"
@@ -297,7 +444,7 @@ export function AppShell() {
               fontSize: 12,
             }}
           >
-            <span>Master data</span>
+            <span>{isInvoicing ? 'Invoicing' : 'Master data'}</span>
             <Box
               component="span"
               aria-hidden="true"
@@ -367,7 +514,7 @@ export function AppShell() {
             [theme.breakpoints.down(560)]: { px: 1.75 },
           })}
         >
-          Harbor Supply <span aria-hidden="true">/</span> Business master data
+          Harbor Supply <span aria-hidden="true">/</span> Business operations
         </Box>
       </Box>
     </Box>

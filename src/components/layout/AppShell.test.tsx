@@ -1,10 +1,59 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { AppShell } from './AppShell'
 
 describe('app shell', () => {
+  it('remembers the collapsed navigation preference', async () => {
+    window.localStorage.clear()
+    const user = userEvent.setup()
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/customers']}>
+        <Routes>
+          <Route path="/" element={<AppShell />}>
+            <Route
+              path="customers"
+              element={<p>Customer directory content</p>}
+            />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await user.click(
+      screen.getByRole('button', { name: 'Collapse navigation' }),
+    )
+
+    expect(window.localStorage.getItem('harbor-supply-sidebar-collapsed')).toBe(
+      'true',
+    )
+    expect(
+      screen.getByRole('button', { name: 'Expand navigation' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('link', { name: 'Customers' })).toBeInTheDocument()
+
+    unmount()
+    render(
+      <MemoryRouter initialEntries={['/customers']}>
+        <Routes>
+          <Route path="/" element={<AppShell />}>
+            <Route
+              path="customers"
+              element={<p>Customer directory content</p>}
+            />
+          </Route>
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(
+      screen.getByRole('button', { name: 'Expand navigation' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+  })
+
   it('renders navigation and the active route content', () => {
+    window.localStorage.clear()
     render(
       <MemoryRouter initialEntries={['/vendors']}>
         <Routes>
@@ -19,6 +68,9 @@ describe('app shell', () => {
       'aria-current',
       'page',
     )
+    expect(
+      screen.getByRole('link', { name: 'Customer Sales Invoices' }),
+    ).toHaveAttribute('href', '/invoicing/customer-sales-invoices')
     expect(screen.getByText('Vendor directory content')).toBeVisible()
   })
 })

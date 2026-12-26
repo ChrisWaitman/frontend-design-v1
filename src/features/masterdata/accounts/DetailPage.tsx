@@ -17,6 +17,11 @@ import { Link as RouterLink, useParams } from 'react-router-dom'
 import { customers, vendors } from './data/accounts'
 import { deliveryAddresses } from '../delivery-addresses/data/deliveryAddresses'
 import { DeliveryAddressList } from '../delivery-addresses/DeliveryAddressList'
+import {
+  customerSalesInvoices,
+  InvoiceList,
+  vendorInvoices,
+} from '../../invoicing'
 import { StatusBadge } from './StatusBadge'
 import type { AccountBase, DirectoryKind } from '../types'
 import { masterdataClassNames as cx } from '../styles'
@@ -81,6 +86,9 @@ export function DetailPage({ kind }: DetailPageProps) {
       deliveryAddress.accountType === linkedAccountType &&
       deliveryAddress.accountId === id,
   )
+  const linkedInvoices = (
+    isCustomer ? customerSalesInvoices : vendorInvoices
+  ).filter((invoice) => invoice.accountId === id)
 
   if (!account) {
     return (
@@ -173,6 +181,17 @@ export function DetailPage({ kind }: DetailPageProps) {
             <span className={cx('tab-label')}>
               Delivery addresses
               <span className={cx('tab-count')}>{linkedAddresses.length}</span>
+            </span>
+          }
+        />
+        <Tab
+          aria-controls="account-invoicing-panel"
+          sx={accountTabSx}
+          id="account-invoicing-tab"
+          label={
+            <span className={cx('tab-label')}>
+              Invoicing
+              <span className={cx('tab-count')}>{linkedInvoices.length}</span>
             </span>
           }
         />
@@ -352,6 +371,34 @@ export function DetailPage({ kind }: DetailPageProps) {
             </div>
           </div>
           <DeliveryAddressList addresses={linkedAddresses} />
+        </section>
+      </div>
+
+      <div
+        aria-labelledby="account-invoicing-tab"
+        className={cx('account-tab-panel')}
+        id="account-invoicing-panel"
+        role="tabpanel"
+        hidden={activeTab !== 2}
+      >
+        <section className={cx('detail-section', 'linked-address-section')}>
+          <div className={cx('detail-section-heading')}>
+            <span className={cx('detail-section-icon')}>
+              <ReceiptText aria-hidden="true" size={17} />
+            </span>
+            <div>
+              <Typography component="h2" sx={sectionTitleSx}>
+                Invoicing
+              </Typography>
+              <Typography component="p" sx={sectionDescriptionSx}>
+                Invoices linked to {account.name}
+              </Typography>
+            </div>
+          </div>
+          <InvoiceList
+            invoices={linkedInvoices}
+            ariaLabel={`Invoices for ${account.name}`}
+          />
         </section>
       </div>
     </div>

@@ -2,9 +2,10 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
-import { customers } from '../data/accounts'
+import { customers, vendors } from '../data/accounts'
 import { DetailPage } from '../DetailPage'
 import { deliveryAddresses } from '../../delivery-addresses/data/deliveryAddresses'
+import { customerSalesInvoices, vendorInvoices } from '../../../invoicing'
 
 describe('account detail', () => {
   it('shows only delivery addresses linked to the account', async () => {
@@ -43,6 +44,82 @@ describe('account detail', () => {
           `/delivery-addresses/${address.id}`,
         )
       }
+    }
+  })
+
+  it('shows only sales invoices linked to the customer', async () => {
+    const user = userEvent.setup()
+    const account = customers[0]
+    const linkedInvoices = customerSalesInvoices.filter(
+      (invoice) => invoice.accountId === account.id,
+    )
+
+    render(
+      <MemoryRouter initialEntries={[`/customers/${account.id}`]}>
+        <Routes>
+          <Route
+            path="/customers/:id"
+            element={<DetailPage kind="customers" />}
+          />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getByRole('tab', { name: /Invoicing/ }))
+
+    const table = screen.getByRole('table', {
+      name: `Invoices for ${account.name}`,
+    })
+    expect(within(table).getAllByRole('row')).toHaveLength(
+      linkedInvoices.length + 1,
+    )
+    expect(
+      within(table).queryByRole('row', { name: /Northline Market/ }),
+    ).not.toBeInTheDocument()
+    for (const invoice of linkedInvoices) {
+      expect(
+        within(table).getByRole('link', {
+          name: `View invoice ${invoice.number}`,
+        }),
+      ).toHaveAttribute(
+        'href',
+        `/invoicing/customer-sales-invoices/${invoice.id}`,
+      )
+    }
+  })
+
+  it('shows only vendor invoices linked to the vendor', async () => {
+    const user = userEvent.setup()
+    const account = vendors[0]
+    const linkedInvoices = vendorInvoices.filter(
+      (invoice) => invoice.accountId === account.id,
+    )
+
+    render(
+      <MemoryRouter initialEntries={[`/vendors/${account.id}`]}>
+        <Routes>
+          <Route path="/vendors/:id" element={<DetailPage kind="vendors" />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getByRole('tab', { name: /Invoicing/ }))
+
+    const table = screen.getByRole('table', {
+      name: `Invoices for ${account.name}`,
+    })
+    expect(within(table).getAllByRole('row')).toHaveLength(
+      linkedInvoices.length + 1,
+    )
+    expect(
+      within(table).queryByRole('row', { name: /Shoreline Paper/ }),
+    ).not.toBeInTheDocument()
+    for (const invoice of linkedInvoices) {
+      expect(
+        within(table).getByRole('link', {
+          name: `View invoice ${invoice.number}`,
+        }),
+      ).toHaveAttribute('href', `/invoicing/vendor-invoices/${invoice.id}`)
     }
   })
 
