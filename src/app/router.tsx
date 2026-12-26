@@ -45,6 +45,11 @@ const InvoiceDetailPage = lazy(async () => {
   return { default: DetailPage }
 })
 
+const UserAccountPage = lazy(async () => {
+  const { AccountPage } = await import('../features/profile')
+  return { default: AccountPage }
+})
+
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -83,6 +88,7 @@ export const router = createBrowserRouter([
         path: 'invoicing/vendor-invoices/:id',
         element: <InvoiceDetailPage kind="vendor" />,
       },
+      { path: 'account', element: <UserAccountPage /> },
       { path: '*', element: <Navigate replace to="/customers" /> },
     ],
   },

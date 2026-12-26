@@ -11,6 +11,7 @@ import {
 import type { LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { DemoUserMenu } from './DemoUserMenu'
 
 interface NavigationItem {
   label: string
@@ -60,6 +61,12 @@ export function AppShell() {
     () => window.localStorage.getItem(sidebarStorageKey) === 'true',
   )
   const isInvoicing = location.pathname.startsWith('/invoicing')
+  const isAccount = location.pathname === '/account'
+  const breadcrumbSection = isInvoicing
+    ? 'Invoicing'
+    : isAccount
+      ? 'Account'
+      : 'Master data'
   const pageName = location.pathname.startsWith(
     '/invoicing/customer-sales-invoices',
   )
@@ -70,7 +77,9 @@ export function AppShell() {
         ? 'Delivery addresses'
         : location.pathname.startsWith('/vendors')
           ? 'Vendors'
-          : 'Customers'
+          : isAccount
+            ? 'Your account'
+            : 'Customers'
 
   return (
     <Box
@@ -444,7 +453,7 @@ export function AppShell() {
               fontSize: 12,
             }}
           >
-            <span>{isInvoicing ? 'Invoicing' : 'Master data'}</span>
+            <span>{breadcrumbSection}</span>
             <Box
               component="span"
               aria-hidden="true"
@@ -459,28 +468,7 @@ export function AppShell() {
               {pageName}
             </Box>
           </Box>
-          <Box
-            sx={(theme) => ({
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1,
-              color: 'text.secondary',
-              fontSize: 11,
-              [theme.breakpoints.down(560)]: { display: 'none' },
-            })}
-          >
-            <Box
-              component="span"
-              aria-hidden="true"
-              sx={{
-                width: 7,
-                height: 7,
-                bgcolor: 'success.main',
-                borderRadius: '50%',
-              }}
-            />
-            Example workspace
-          </Box>
+          <DemoUserMenu />
         </Box>
 
         <Box
