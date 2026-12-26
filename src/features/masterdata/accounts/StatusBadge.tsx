@@ -1,4 +1,5 @@
 import { Chip } from '@mui/material'
+import { sharedStatusChipSx } from '../../../components/sharedSx'
 import type { AccountStatus } from '../types'
 
 interface StatusBadgeProps {
@@ -11,15 +12,10 @@ export function StatusBadge({ status }: StatusBadgeProps) {
       label={status}
       size="small"
       sx={{
+        ...sharedStatusChipSx,
         backgroundColor:
           status === 'Active' ? 'success.light' : 'warning.light',
-        border: 0,
-        borderRadius: '5px',
         color: status === 'Active' ? 'success.dark' : 'warning.dark',
-        fontSize: 10,
-        fontWeight: 700,
-        height: 22,
-        '& .MuiChip-label': { px: 1 },
       }}
       variant="outlined"
     />

@@ -1,4 +1,5 @@
 import {
+  Chip,
   Box,
   Table,
   TableBody,
@@ -9,6 +10,7 @@ import {
   Typography,
 } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
+import { sharedStatusChipSx, sharedTableSx } from '../../components/sharedSx'
 import type { InvoiceRecord } from './types'
 import { formatDate, getInvoicePath } from './utils'
 
@@ -36,33 +38,7 @@ export function InvoiceList({ invoices, ariaLabel }: InvoiceListProps) {
 
   return (
     <TableContainer sx={{ overflowX: 'auto' }}>
-      <Table
-        aria-label={ariaLabel}
-        sx={{
-          minWidth: 720,
-          '& .MuiTableHead-root': { bgcolor: 'background.default' },
-          '& .MuiTableCell-head': {
-            height: 44,
-            px: 2,
-            color: 'text.secondary',
-            borderBottom: 1,
-            borderColor: 'divider',
-            fontSize: 10,
-            fontWeight: 700,
-            letterSpacing: '0.15px',
-          },
-          '& .MuiTableCell-body': {
-            height: 68,
-            px: 2,
-            py: 1,
-            borderBottom: 1,
-            borderColor: 'divider',
-            fontSize: 12,
-          },
-          '& .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-body':
-            { borderBottom: 0 },
-        }}
-      >
+      <Table aria-label={ariaLabel} sx={sharedTableSx(720)}>
         <TableHead>
           <TableRow>
             <TableCell>Invoice</TableCell>
@@ -109,7 +85,17 @@ export function InvoiceList({ invoices, ariaLabel }: InvoiceListProps) {
               </TableCell>
               <TableCell>{formatDate(invoice.issuedOn)}</TableCell>
               <TableCell>{formatDate(invoice.dueOn)}</TableCell>
-              <TableCell>{invoice.status}</TableCell>
+              <TableCell>
+                <Chip
+                  label={invoice.status}
+                  size="small"
+                  sx={{
+                    ...sharedStatusChipSx,
+                    bgcolor: 'background.default',
+                    color: 'text.secondary',
+                  }}
+                />
+              </TableCell>
               <TableCell align="right">
                 {currencyFormat.format(invoice.amount)}
               </TableCell>

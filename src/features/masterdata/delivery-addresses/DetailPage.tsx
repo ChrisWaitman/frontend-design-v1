@@ -1,20 +1,28 @@
-import { Button, Link as MuiLink, Typography } from '@mui/material'
+import { Box, Button, Link as MuiLink, Typography } from '@mui/material'
 import { ArrowLeft, MapPin, Phone, Store, Truck } from 'lucide-react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
+import {
+  sharedBackButtonSx,
+  sharedContactAvatarSx,
+  sharedDetailHeadingSx,
+  sharedDetailSectionSx,
+  sharedDetailSectionHeadingSx,
+  sharedDetailTitleSx,
+  sharedPageDescriptionSx,
+  sharedPanelSx,
+  sharedSectionIconSx,
+  sharedSectionDescriptionSx,
+  sharedSectionTitleSx,
+} from '../../../components/sharedSx'
 import {
   deliveryAddresses,
   getDeliveryAddressOwner,
 } from './data/deliveryAddresses'
 import { masterdataClassNames as cx } from '../styles'
 import {
-  backButtonSx,
   contactLinkSx,
   contactPanelTitleSx,
-  detailPageTitleSx,
-  pageDescriptionSx,
   relationshipHeadingSx,
-  sectionDescriptionSx,
-  sectionTitleSx,
 } from '../sx'
 
 export function DeliveryAddressDetailPage() {
@@ -23,22 +31,22 @@ export function DeliveryAddressDetailPage() {
 
   if (!deliveryAddress) {
     return (
-      <section className={cx('not-found-panel')}>
+      <Box component="section" sx={{ ...sharedPanelSx, p: 3 }}>
         <Button
-          sx={{ ...backButtonSx, mb: 2 }}
+          sx={{ ...sharedBackButtonSx, mb: 2 }}
           component={RouterLink}
           startIcon={<ArrowLeft aria-hidden="true" size={16} />}
           to="/delivery-addresses"
         >
           Back to delivery addresses
         </Button>
-        <Typography component="h1" sx={detailPageTitleSx}>
+        <Typography component="h1" sx={sharedDetailTitleSx}>
           Delivery address not found
         </Typography>
-        <Typography component="p" sx={pageDescriptionSx}>
+        <Typography component="p" sx={sharedPageDescriptionSx}>
           This location is not in the example dataset.
         </Typography>
-      </section>
+      </Box>
     )
   }
 
@@ -53,7 +61,7 @@ export function DeliveryAddressDetailPage() {
   return (
     <div className={cx('delivery-detail-page')}>
       <Button
-        sx={backButtonSx}
+        sx={sharedBackButtonSx}
         component={RouterLink}
         startIcon={<ArrowLeft aria-hidden="true" size={16} />}
         to="/delivery-addresses"
@@ -61,14 +69,14 @@ export function DeliveryAddressDetailPage() {
         All delivery addresses
       </Button>
 
-      <section className={cx('detail-heading')}>
+      <Box component="section" sx={sharedDetailHeadingSx}>
         <div className={cx('detail-heading-main')}>
           <span className={cx('detail-monogram')} aria-hidden="true">
             <MapPin size={23} strokeWidth={1.8} />
           </span>
           <div>
             <div className={cx('detail-identity')}>
-              <Typography component="h1" sx={detailPageTitleSx}>
+              <Typography component="h1" sx={sharedDetailTitleSx}>
                 {deliveryAddress.name}
               </Typography>
               <span className={cx('owner-type-label', 'owner-type-badge')}>
@@ -82,23 +90,27 @@ export function DeliveryAddressDetailPage() {
             </div>
           </div>
         </div>
-      </section>
+      </Box>
 
       <div className={cx('delivery-detail-grid')}>
-        <section className={cx('detail-section')}>
-          <div className={cx('detail-section-heading')}>
-            <span className={cx('detail-section-icon')}>
+        <Box
+          component="section"
+          className={cx('detail-section')}
+          sx={sharedDetailSectionSx}
+        >
+          <Box sx={sharedDetailSectionHeadingSx}>
+            <Box component="span" sx={sharedSectionIconSx}>
               <MapPin aria-hidden="true" size={17} />
-            </span>
+            </Box>
             <div>
-              <Typography component="h2" sx={sectionTitleSx}>
+              <Typography component="h2" sx={sharedSectionTitleSx}>
                 Delivery location
               </Typography>
-              <Typography component="p" sx={sectionDescriptionSx}>
+              <Typography component="p" sx={sharedSectionDescriptionSx}>
                 Receiving address and site instructions
               </Typography>
             </div>
-          </div>
+          </Box>
           <address className={cx('business-address')}>
             {location.map((line) => (
               <span key={line}>{line}</span>
@@ -111,17 +123,25 @@ export function DeliveryAddressDetailPage() {
                 'No delivery instructions provided.'}
             </p>
           </div>
-        </section>
+        </Box>
 
         <aside className={cx('detail-side-column')}>
-          <section className={cx('contact-panel')}>
+          <Box
+            component="section"
+            className={cx('contact-panel')}
+            sx={sharedPanelSx}
+          >
             <Typography component="h2" sx={contactPanelTitleSx}>
               Delivery contact
             </Typography>
             <div className={cx('contact-person')}>
-              <span className={cx('contact-avatar')} aria-hidden="true">
+              <Box
+                component="span"
+                aria-hidden="true"
+                sx={sharedContactAvatarSx}
+              >
                 {initials(deliveryAddress.contactName)}
-              </span>
+              </Box>
               <div>
                 <strong>{deliveryAddress.contactName}</strong>
                 <span>Receiving contact</span>
@@ -138,9 +158,13 @@ export function DeliveryAddressDetailPage() {
                 {deliveryAddress.phone}
               </MuiLink>
             </div>
-          </section>
+          </Box>
 
-          <section className={cx('relationship-panel')}>
+          <Box
+            component="section"
+            className={cx('relationship-panel')}
+            sx={sharedPanelSx}
+          >
             <div className={cx('relationship-panel-heading')}>
               <OwnerIcon aria-hidden="true" size={18} />
               <Typography component="h2" sx={relationshipHeadingSx}>
@@ -180,7 +204,7 @@ export function DeliveryAddressDetailPage() {
             >
               View {owner.account.name}
             </MuiLink>
-          </section>
+          </Box>
         </aside>
       </div>
     </div>

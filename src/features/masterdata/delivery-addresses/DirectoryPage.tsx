@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  Box,
   FormControl,
   InputAdornment,
   InputLabel,
@@ -17,20 +18,26 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, MapPin, Search, X } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
-import { sharedSearchSx } from '../../../components/sharedSx'
+import {
+  sharedDirectoryToolbarSx,
+  sharedPageHeadingSx,
+  sharedPageDescriptionSx,
+  sharedPageKickerSx,
+  sharedPageTitleSx,
+  sharedDirectoryPanelSx,
+  sharedRecordCountIconSx,
+  sharedRecordCountSx,
+  sharedSearchSx,
+  sharedTableFooterSx,
+  sharedTableSx,
+} from '../../../components/sharedSx'
 import {
   deliveryAddresses,
   getDeliveryAddressOwner,
 } from './data/deliveryAddresses'
 import type { AccountType, DeliveryAddress } from '../types'
 import { masterdataClassNames as cx } from '../styles'
-import {
-  directoryFilterSx,
-  directoryPageTitleSx,
-  directoryTableSx,
-  pageDescriptionSx,
-  sectionKickerSx,
-} from '../sx'
+import { directoryFilterSx } from '../sx'
 
 type OwnerFilter = 'all' | AccountType
 type SortField = 'name' | 'owner' | 'city'
@@ -96,33 +103,33 @@ export function DeliveryAddressDirectoryPage() {
 
   return (
     <div className={cx('directory-page', 'delivery-directory-page')}>
-      <div className={cx('page-heading')}>
-        <div>
-          <Typography component="p" sx={sectionKickerSx}>
+      <Box sx={sharedPageHeadingSx}>
+        <Box>
+          <Typography component="p" sx={sharedPageKickerSx}>
             Business directory
           </Typography>
-          <Typography component="h1" sx={directoryPageTitleSx}>
+          <Typography component="h1" sx={sharedPageTitleSx}>
             Delivery addresses
           </Typography>
           <Typography
             component="p"
             sx={{
-              ...pageDescriptionSx,
+              ...sharedPageDescriptionSx,
               maxWidth: { xs: 270, sm: 'none' },
             }}
           >
             Receiving locations connected to your customer and vendor accounts.
           </Typography>
-        </div>
-        <div className={cx('record-count')}>
-          <span className={cx('record-count-icon')}>
+        </Box>
+        <Box sx={sharedRecordCountSx}>
+          <Box component="span" sx={sharedRecordCountIconSx}>
             <MapPin aria-hidden="true" size={18} />
-          </span>
+          </Box>
           <span>
             <strong>{rows.length}</strong> locations
           </span>
-        </div>
-      </div>
+        </Box>
+      </Box>
 
       <div
         className={cx('directory-summary')}
@@ -145,11 +152,12 @@ export function DeliveryAddressDirectoryPage() {
         </div>
       </div>
 
-      <section
-        className={cx('directory-panel')}
+      <Box
+        component="section"
+        sx={sharedDirectoryPanelSx}
         aria-label="Delivery address directory"
       >
-        <div className={cx('directory-toolbar')}>
+        <Box sx={sharedDirectoryToolbarSx}>
           <TextField
             fullWidth
             sx={sharedSearchSx}
@@ -198,13 +206,10 @@ export function DeliveryAddressDirectoryPage() {
               <MenuItem value="vendor">Vendors</MenuItem>
             </Select>
           </FormControl>
-        </div>
+        </Box>
 
         <TableContainer sx={{ overflowX: 'auto' }}>
-          <Table
-            aria-label="Delivery address records"
-            sx={directoryTableSx(900)}
-          >
+          <Table aria-label="Delivery address records" sx={sharedTableSx(900)}>
             <TableHead>
               <TableRow>
                 <TableCell>
@@ -335,14 +340,14 @@ export function DeliveryAddressDirectoryPage() {
           </Table>
         </TableContainer>
 
-        <div className={cx('table-footer')}>
+        <Box sx={sharedTableFooterSx}>
           <span>
             Showing <strong>{filteredRows.length}</strong> of{' '}
             <strong>{rows.length}</strong> delivery addresses
           </span>
           <span>Each location belongs to one account</span>
-        </div>
-      </section>
+        </Box>
+      </Box>
     </div>
   )
 }

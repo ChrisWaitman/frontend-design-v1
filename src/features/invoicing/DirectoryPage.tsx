@@ -7,7 +7,18 @@ import {
   Typography,
 } from '@mui/material'
 import { FileText, Search } from 'lucide-react'
-import { sharedSearchSx } from '../../components/sharedSx'
+import {
+  sharedDirectoryToolbarSx,
+  sharedPageDescriptionSx,
+  sharedPageHeadingSx,
+  sharedPageKickerSx,
+  sharedPageTitleSx,
+  sharedDirectoryPanelSx,
+  sharedRecordCountIconSx,
+  sharedRecordCountSx,
+  sharedSearchSx,
+  sharedTableFooterSx,
+} from '../../components/sharedSx'
 import { InvoiceList } from './InvoiceList'
 import { customerSalesInvoices, vendorInvoices } from './data/invoices'
 import type { InvoiceKind, InvoiceRecord } from './types'
@@ -35,85 +46,38 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
 
   return (
     <div>
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: 3,
-          mb: 3,
-        }}
-      >
+      <Box sx={sharedPageHeadingSx}>
         <Box>
-          <Typography
-            component="p"
-            sx={{
-              mb: 0.875,
-              color: 'primary.main',
-              fontSize: 11,
-              fontWeight: 750,
-              letterSpacing: '0.25px',
-            }}
-          >
+          <Typography component="p" sx={sharedPageKickerSx}>
             Invoicing
           </Typography>
-          <Typography
-            component="h1"
-            sx={{
-              m: 0,
-              color: 'text.primary',
-              fontSize: { xs: 29, sm: 'clamp(28px, 3vw, 35px)' },
-              fontWeight: 650,
-              letterSpacing: '-1.3px',
-              lineHeight: 1.15,
-            }}
-          >
+          <Typography component="h1" sx={sharedPageTitleSx}>
             {title}
           </Typography>
           <Typography
             component="p"
-            sx={{ mt: 1, mb: 0, color: 'text.secondary', fontSize: 13 }}
+            sx={{
+              ...sharedPageDescriptionSx,
+              maxWidth: { xs: 270, sm: 'none' },
+            }}
           >
             {isCustomerSales
               ? 'Review sales invoices issued to customers.'
               : 'Review invoices received from vendors.'}
           </Typography>
         </Box>
-        <Paper
-          variant="outlined"
-          sx={{
-            display: { xs: 'none', sm: 'flex' },
-            alignItems: 'center',
-            gap: 1,
-            px: 1.5,
-            py: 1,
-            color: 'text.secondary',
-            fontSize: 12,
-          }}
-        >
-          <FileText aria-hidden="true" size={17} />
-          <span>{invoices.length} invoices</span>
-        </Paper>
+        <Box sx={sharedRecordCountSx}>
+          <Box component="span" sx={sharedRecordCountIconSx}>
+            <FileText aria-hidden="true" size={17} />
+          </Box>
+          <span>
+            <strong>{invoices.length}</strong> invoices
+          </span>
+        </Box>
       </Box>
 
-      <Paper
-        variant="outlined"
-        sx={{
-          overflow: 'hidden',
-          borderColor: 'divider',
-          borderRadius: 1,
-          bgcolor: 'background.paper',
-        }}
-      >
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 2,
-            p: 2,
-          }}
-        >
+      <Paper variant="outlined" sx={sharedDirectoryPanelSx}>
+        <Box sx={sharedDirectoryToolbarSx}>
           <TextField
             fullWidth
             onChange={(event) => setQuery(event.target.value)}
@@ -146,20 +110,9 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
           </Typography>
         </Box>
         <InvoiceList invoices={filteredInvoices} ariaLabel={title} />
-        <Typography
-          component="p"
-          sx={{
-            m: 0,
-            px: 2,
-            py: 1.5,
-            color: 'text.secondary',
-            borderTop: 1,
-            borderColor: 'divider',
-            fontSize: 10,
-          }}
-        >
+        <Box component="p" sx={{ ...sharedTableFooterSx, m: 0, py: 1.5 }}>
           Amounts shown in USD
-        </Typography>
+        </Box>
       </Paper>
     </div>
   )

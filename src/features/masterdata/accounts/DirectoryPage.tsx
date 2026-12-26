@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  Box,
   FormControl,
   InputAdornment,
   InputLabel,
@@ -17,18 +18,24 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, Search, Users, X } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
-import { sharedSearchSx } from '../../../components/sharedSx'
+import {
+  sharedDirectoryToolbarSx,
+  sharedPageHeadingSx,
+  sharedPageDescriptionSx,
+  sharedPageKickerSx,
+  sharedPageTitleSx,
+  sharedDirectoryPanelSx,
+  sharedRecordCountIconSx,
+  sharedRecordCountSx,
+  sharedSearchSx,
+  sharedTableFooterSx,
+  sharedTableSx,
+} from '../../../components/sharedSx'
 import { customers, vendors } from './data/accounts'
 import type { AccountBase, AccountStatus, DirectoryKind } from '../types'
 import { StatusBadge } from './StatusBadge'
 import { masterdataClassNames as cx } from '../styles'
-import {
-  directoryFilterSx,
-  directoryPageTitleSx,
-  directoryTableSx,
-  pageDescriptionSx,
-  sectionKickerSx,
-} from '../sx'
+import { directoryFilterSx } from '../sx'
 
 type StatusFilter = 'All accounts' | AccountStatus
 type SortField = 'name' | 'city' | 'status'
@@ -113,33 +120,33 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
 
   return (
     <div className={cx('directory-page')}>
-      <div className={cx('page-heading')}>
-        <div>
-          <Typography component="p" sx={sectionKickerSx}>
+      <Box sx={sharedPageHeadingSx}>
+        <Box>
+          <Typography component="p" sx={sharedPageKickerSx}>
             Business directory
           </Typography>
-          <Typography component="h1" sx={directoryPageTitleSx}>
+          <Typography component="h1" sx={sharedPageTitleSx}>
             {title}
           </Typography>
           <Typography
             component="p"
             sx={{
-              ...pageDescriptionSx,
+              ...sharedPageDescriptionSx,
               maxWidth: { xs: 270, sm: 'none' },
             }}
           >
             {description}
           </Typography>
-        </div>
-        <div className={cx('record-count')}>
-          <span className={cx('record-count-icon')}>
+        </Box>
+        <Box sx={sharedRecordCountSx}>
+          <Box component="span" sx={sharedRecordCountIconSx}>
             <Users aria-hidden="true" size={18} />
-          </span>
+          </Box>
           <span>
             <strong>{accounts.length}</strong> records
           </span>
-        </div>
-      </div>
+        </Box>
+      </Box>
 
       <div
         className={cx('directory-summary')}
@@ -160,11 +167,12 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
         <div className={cx('summary-aside')}>Across the Northwest network</div>
       </div>
 
-      <section
-        className={cx('directory-panel')}
+      <Box
+        component="section"
+        sx={sharedDirectoryPanelSx}
         aria-label={`${title} directory`}
       >
-        <div className={cx('directory-toolbar')}>
+        <Box sx={sharedDirectoryToolbarSx}>
           <TextField
             sx={sharedSearchSx}
             fullWidth
@@ -216,12 +224,12 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
               <MenuItem value="On hold">On hold</MenuItem>
             </Select>
           </FormControl>
-        </div>
+        </Box>
 
         <TableContainer sx={{ overflowX: 'auto' }}>
           <Table
             aria-label={`${title} records`}
-            sx={directoryTableSx({ xs: 690, sm: 760 })}
+            sx={sharedTableSx({ xs: 690, sm: 760 })}
           >
             <TableHead>
               <TableRow>
@@ -348,14 +356,14 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
           </Table>
         </TableContainer>
 
-        <div className={cx('table-footer')}>
+        <Box sx={sharedTableFooterSx}>
           <span>
             Showing <strong>{filteredAccounts.length}</strong> of{' '}
             <strong>{accounts.length}</strong> {title.toLocaleLowerCase()}
           </span>
           <span>Values shown in USD</span>
-        </div>
-      </section>
+        </Box>
+      </Box>
     </div>
   )
 }

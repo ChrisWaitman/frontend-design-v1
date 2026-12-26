@@ -8,6 +8,7 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
+import { sharedTableSx } from '../../../components/sharedSx'
 import type { DeliveryAddress } from '../types'
 import { masterdataClassNames as cx } from '../styles'
 
@@ -36,31 +37,7 @@ export function DeliveryAddressList({ addresses }: DeliveryAddressListProps) {
         borderColor: 'divider',
       }}
     >
-      <Table
-        aria-label="Linked delivery addresses"
-        sx={{
-          minWidth: 660,
-          '& .MuiTableHead-root': { bgcolor: 'background.default' },
-          '& .MuiTableCell-head': {
-            height: 40,
-            px: 2,
-            color: 'text.secondary',
-            borderBottom: 1,
-            borderColor: 'divider',
-            fontSize: 10,
-            fontWeight: 700,
-          },
-          '& .MuiTableCell-body': {
-            height: 65,
-            px: 2,
-            py: 1,
-            borderBottom: 1,
-            borderColor: 'divider',
-          },
-          '& .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-body':
-            { borderBottom: 0 },
-        }}
-      >
+      <Table aria-label="Linked delivery addresses" sx={sharedTableSx(660)}>
         <TableHead>
           <TableRow>
             <TableCell>Location</TableCell>
