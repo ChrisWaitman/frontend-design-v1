@@ -18,6 +18,7 @@ import {
 } from '@mui/material'
 import { ArrowUpRight, MapPin, Search, X } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom'
+import sharedRecordStyles from '../../../components/SharedRecord.module.css'
 import {
   sharedDirectoryToolbarSx,
   sharedPageHeadingSx,
@@ -254,10 +255,10 @@ export function DeliveryAddressDirectoryPage() {
                 <TableRow hover key={deliveryAddress.id}>
                   <TableCell>
                     <RouterLink
-                      className={cx('account-link')}
+                      className={`${cx('account-link')} ${sharedRecordStyles['record-link']}`}
                       to={`/delivery-addresses/${deliveryAddress.id}`}
                     >
-                      <span className={cx('account-name')}>
+                      <span className={sharedRecordStyles['record-name']}>
                         {deliveryAddress.name}
                       </span>
                       <span className={cx('account-subline')}>

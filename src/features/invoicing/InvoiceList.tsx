@@ -10,6 +10,7 @@ import {
   Typography,
 } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
+import sharedRecordStyles from '../../components/SharedRecord.module.css'
 import { sharedStatusChipSx, sharedTableSx } from '../../components/sharedSx'
 import type { InvoiceRecord } from './types'
 import { formatDate, getInvoicePath } from './utils'
@@ -56,31 +57,25 @@ export function InvoiceList({ invoices, ariaLabel }: InvoiceListProps) {
                 <Box
                   aria-label={`View invoice ${invoice.number}`}
                   component={RouterLink}
+                  className={sharedRecordStyles['record-link']}
                   to={getInvoicePath(invoice)}
-                  sx={{
-                    display: 'inline',
-                    color: 'primary.main',
-                    fontSize: 12,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    '&:hover': { textDecoration: 'underline' },
-                  }}
+                  sx={{display: 'inline'}}
                 >
-                  {invoice.number}
+                  <span className={sharedRecordStyles['record-name']}>
+                    {invoice.number}
+                  </span>
                 </Box>
               </TableCell>
               <TableCell>
                 <Box
                   component={RouterLink}
+                  className={sharedRecordStyles['record-link']}
                   to={`/${invoice.kind === 'customer-sales' ? 'customers' : 'vendors'}/${invoice.accountId}`}
-                  sx={{
-                    display: 'inline',
-                    color: 'text.primary',
-                    textDecoration: 'none',
-                    '&:hover': { color: 'primary.main' },
-                  }}
+                  sx={{ display: 'inline' }}
                 >
-                  {invoice.accountName}
+                  <span className={sharedRecordStyles['record-name']}>
+                    {invoice.accountName}
+                  </span>
                 </Box>
               </TableCell>
               <TableCell>{formatDate(invoice.issuedOn)}</TableCell>

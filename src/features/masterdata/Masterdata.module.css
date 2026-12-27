@@ -55,17 +55,6 @@
   width: fit-content;
   flex-direction: column;
   gap: 5px;
-  text-decoration: none;
-}
-
-.account-name {
-  color: var(--color-ink);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.account-link:hover .account-name {
-  color: var(--color-teal);
 }
 
 .account-subline {

@@ -1,0 +1,13 @@
+.record-link {
+  text-decoration: none;
+}
+
+.record-name {
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.record-link:hover .record-name {
+  color: var(--color-teal);
+}

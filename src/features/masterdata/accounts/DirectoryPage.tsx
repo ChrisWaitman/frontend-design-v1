@@ -31,6 +31,7 @@ import {
   sharedTableFooterSx,
   sharedTableSx,
 } from '../../../components/sharedSx'
+import sharedRecordStyles from '../../../components/SharedRecord.module.css'
 import { customers, vendors } from './data/accounts'
 import type { AccountBase, AccountStatus, DirectoryKind } from '../types'
 import { StatusBadge } from './StatusBadge'
@@ -278,10 +279,12 @@ export function DirectoryPage({ kind }: DirectoryPageProps) {
                 <TableRow hover key={account.id}>
                   <TableCell>
                     <RouterLink
-                      className={cx('account-link')}
+                      className={`${cx('account-link')} ${sharedRecordStyles['record-link']}`}
                       to={`/${kind}/${account.id}`}
                     >
-                      <span className={cx('account-name')}>{account.name}</span>
+                      <span className={sharedRecordStyles['record-name']}>
+                        {account.name}
+                      </span>
                       <span className={cx('account-subline')}>
                         <span className={cx('account-code')}>
                           {account.code}
