@@ -1,4 +1,11 @@
-import { Button, Link as MuiLink, Tab, Tabs, Typography } from '@mui/material'
+import {
+  Box,
+  Button,
+  Link as MuiLink,
+  Tab,
+  Tabs,
+  Typography,
+} from '@mui/material'
 import {
   ArrowLeft,
   CalendarDays,
@@ -14,6 +21,23 @@ import {
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
+import {
+  sharedBackButtonSx,
+  sharedContactAvatarSx,
+  sharedDetailPropertyLabelSx,
+  sharedDetailPropertyGridSx,
+  sharedDetailPropertySx,
+  sharedDetailPropertyValueSx,
+  sharedDetailSectionSx,
+  sharedDetailHeadingSx,
+  sharedDetailSectionHeadingSx,
+  sharedDetailTitleSx,
+  sharedPageDescriptionSx,
+  sharedPanelSx,
+  sharedSectionIconSx,
+  sharedSectionDescriptionSx,
+  sharedSectionTitleSx,
+} from '../../../components/sharedSx'
 import { customers, vendors } from './data/accounts'
 import { deliveryAddresses } from '../delivery-addresses/data/deliveryAddresses'
 import { DeliveryAddressList } from '../delivery-addresses/DeliveryAddressList'
@@ -26,14 +50,9 @@ import { StatusBadge } from './StatusBadge'
 import type { AccountBase, DirectoryKind } from '../types'
 import { masterdataClassNames as cx } from '../styles'
 import {
-  backButtonSx,
   contactLinkSx,
   contactPanelTitleSx,
-  detailPageTitleSx,
-  pageDescriptionSx,
   relationshipHeadingSx,
-  sectionDescriptionSx,
-  sectionTitleSx,
 } from '../sx'
 
 interface DetailPageProps {
@@ -92,22 +111,22 @@ export function DetailPage({ kind }: DetailPageProps) {
 
   if (!account) {
     return (
-      <section className={cx('not-found-panel')}>
+      <Box component="section" sx={{ ...sharedPanelSx, p: 3 }}>
         <Button
-          sx={{ ...backButtonSx, mb: 2 }}
+          sx={{ ...sharedBackButtonSx, mb: 2 }}
           component={RouterLink}
           startIcon={<ArrowLeft aria-hidden="true" size={16} />}
           to={listingPath}
         >
           Back to {kind}
         </Button>
-        <Typography component="h1" sx={detailPageTitleSx}>
+        <Typography component="h1" sx={sharedDetailTitleSx}>
           Account not found
         </Typography>
-        <Typography component="p" sx={pageDescriptionSx}>
+        <Typography component="p" sx={sharedPageDescriptionSx}>
           This {title.toLocaleLowerCase()} record is not in the example dataset.
         </Typography>
-      </section>
+      </Box>
     )
   }
 
@@ -120,7 +139,7 @@ export function DetailPage({ kind }: DetailPageProps) {
   return (
     <div className={cx('detail-page')}>
       <Button
-        sx={backButtonSx}
+        sx={sharedBackButtonSx}
         component={RouterLink}
         startIcon={<ArrowLeft aria-hidden="true" size={16} />}
         to={listingPath}
@@ -128,14 +147,14 @@ export function DetailPage({ kind }: DetailPageProps) {
         All {kind}
       </Button>
 
-      <section className={cx('detail-heading')}>
+      <Box component="section" sx={sharedDetailHeadingSx}>
         <div className={cx('detail-heading-main')}>
           <span className={cx('detail-monogram')} aria-hidden="true">
             {initials(account.name)}
           </span>
           <div>
             <div className={cx('detail-identity')}>
-              <Typography component="h1" sx={detailPageTitleSx}>
+              <Typography component="h1" sx={sharedDetailTitleSx}>
                 {account.name}
               </Typography>
               <StatusBadge status={account.status} />
@@ -153,7 +172,7 @@ export function DetailPage({ kind }: DetailPageProps) {
           <CalendarDays aria-hidden="true" size={16} />
           <span>Last activity {formatDate(account.lastActivity)}</span>
         </div>
-      </section>
+      </Box>
 
       <Tabs
         aria-label={`${title} information`}
@@ -206,21 +225,25 @@ export function DetailPage({ kind }: DetailPageProps) {
       >
         <div className={cx('detail-columns')}>
           <div className={cx('detail-main-column')}>
-            <section className={cx('detail-section')}>
-              <div className={cx('detail-section-heading')}>
-                <span className={cx('detail-section-icon')}>
+            <Box
+              component="section"
+              className={cx('detail-section')}
+              sx={sharedDetailSectionSx}
+            >
+              <Box sx={sharedDetailSectionHeadingSx}>
+                <Box component="span" sx={sharedSectionIconSx}>
                   <ShoppingBag aria-hidden="true" size={17} />
-                </span>
+                </Box>
                 <div>
-                  <Typography component="h2" sx={sectionTitleSx}>
+                  <Typography component="h2" sx={sharedSectionTitleSx}>
                     Account profile
                   </Typography>
-                  <Typography component="p" sx={sectionDescriptionSx}>
+                  <Typography component="p" sx={sharedSectionDescriptionSx}>
                     Commercial details and relationship information
                   </Typography>
                 </div>
-              </div>
-              <div className={cx('property-grid')}>
+              </Box>
+              <Box sx={sharedDetailPropertyGridSx}>
                 {customerAccount ? (
                   <>
                     <Property label="Customer segment">
@@ -258,40 +281,52 @@ export function DetailPage({ kind }: DetailPageProps) {
                 <Property label="Relationship started">
                   {formatDate(account.createdAt)}
                 </Property>
-              </div>
-            </section>
+              </Box>
+            </Box>
 
-            <section className={cx('detail-section')}>
-              <div className={cx('detail-section-heading')}>
-                <span className={cx('detail-section-icon')}>
+            <Box
+              component="section"
+              className={cx('detail-section')}
+              sx={sharedDetailSectionSx}
+            >
+              <Box sx={sharedDetailSectionHeadingSx}>
+                <Box component="span" sx={sharedSectionIconSx}>
                   <MapPin aria-hidden="true" size={17} />
-                </span>
+                </Box>
                 <div>
-                  <Typography component="h2" sx={sectionTitleSx}>
+                  <Typography component="h2" sx={sharedSectionTitleSx}>
                     Billing address
                   </Typography>
-                  <Typography component="p" sx={sectionDescriptionSx}>
+                  <Typography component="p" sx={sharedSectionDescriptionSx}>
                     Invoices and account statements are sent here
                   </Typography>
                 </div>
-              </div>
+              </Box>
               <address className={cx('business-address')}>
                 {location.map((line) => (
                   <span key={line}>{line}</span>
                 ))}
               </address>
-            </section>
+            </Box>
           </div>
 
           <aside className={cx('detail-side-column')}>
-            <section className={cx('contact-panel')}>
+            <Box
+              component="section"
+              className={cx('contact-panel')}
+              sx={sharedPanelSx}
+            >
               <Typography component="h2" sx={contactPanelTitleSx}>
                 Primary contact
               </Typography>
               <div className={cx('contact-person')}>
-                <span className={cx('contact-avatar')} aria-hidden="true">
+                <Box
+                  component="span"
+                  aria-hidden="true"
+                  sx={sharedContactAvatarSx}
+                >
                   {initials(account.contactName)}
-                </span>
+                </Box>
                 <div>
                   <strong>{account.contactName}</strong>
                   <span>{title} contact</span>
@@ -313,9 +348,13 @@ export function DetailPage({ kind }: DetailPageProps) {
                 label={account.website}
                 external
               />
-            </section>
+            </Box>
 
-            <section className={cx('relationship-panel')}>
+            <Box
+              component="section"
+              className={cx('relationship-panel')}
+              sx={sharedPanelSx}
+            >
               <div className={cx('relationship-panel-heading')}>
                 {isCustomer ? (
                   <ReceiptText aria-hidden="true" size={18} />
@@ -344,7 +383,7 @@ export function DetailPage({ kind }: DetailPageProps) {
                 <CreditCard aria-hidden="true" size={15} />
                 <span>{account.paymentTerms}</span>
               </div>
-            </section>
+            </Box>
           </aside>
         </div>
       </div>
@@ -356,22 +395,26 @@ export function DetailPage({ kind }: DetailPageProps) {
         role="tabpanel"
         hidden={activeTab !== 1}
       >
-        <section className={cx('detail-section', 'linked-address-section')}>
-          <div className={cx('detail-section-heading')}>
-            <span className={cx('detail-section-icon')}>
+        <Box
+          component="section"
+          className={cx('detail-section', 'linked-address-section')}
+          sx={sharedPanelSx}
+        >
+          <Box sx={{ ...sharedDetailSectionHeadingSx, px: 2.625 }}>
+            <Box component="span" sx={sharedSectionIconSx}>
               <MapPin aria-hidden="true" size={17} />
-            </span>
+            </Box>
             <div>
-              <Typography component="h2" sx={sectionTitleSx}>
+              <Typography component="h2" sx={sharedSectionTitleSx}>
                 Delivery addresses
               </Typography>
-              <Typography component="p" sx={sectionDescriptionSx}>
+              <Typography component="p" sx={sharedSectionDescriptionSx}>
                 Receiving locations linked to {account.name}
               </Typography>
             </div>
-          </div>
+          </Box>
           <DeliveryAddressList addresses={linkedAddresses} />
-        </section>
+        </Box>
       </div>
 
       <div
@@ -381,25 +424,29 @@ export function DetailPage({ kind }: DetailPageProps) {
         role="tabpanel"
         hidden={activeTab !== 2}
       >
-        <section className={cx('detail-section', 'linked-address-section')}>
-          <div className={cx('detail-section-heading')}>
-            <span className={cx('detail-section-icon')}>
+        <Box
+          component="section"
+          className={cx('detail-section', 'linked-address-section')}
+          sx={sharedPanelSx}
+        >
+          <Box sx={{ ...sharedDetailSectionHeadingSx, px: 2.625 }}>
+            <Box component="span" sx={sharedSectionIconSx}>
               <ReceiptText aria-hidden="true" size={17} />
-            </span>
+            </Box>
             <div>
-              <Typography component="h2" sx={sectionTitleSx}>
+              <Typography component="h2" sx={sharedSectionTitleSx}>
                 Invoicing
               </Typography>
-              <Typography component="p" sx={sectionDescriptionSx}>
+              <Typography component="p" sx={sharedSectionDescriptionSx}>
                 Invoices linked to {account.name}
               </Typography>
             </div>
-          </div>
+          </Box>
           <InvoiceList
             invoices={linkedInvoices}
             ariaLabel={`Invoices for ${account.name}`}
           />
-        </section>
+        </Box>
       </div>
     </div>
   )
@@ -407,24 +454,14 @@ export function DetailPage({ kind }: DetailPageProps) {
 
 function Property({ label, children }: PropertyProps) {
   return (
-    <div className={cx('property')}>
-      <Typography
-        component="span"
-        sx={{ color: 'text.secondary', fontSize: 10, fontWeight: 550 }}
-      >
+    <Box sx={sharedDetailPropertySx}>
+      <Typography component="span" sx={sharedDetailPropertyLabelSx}>
         {label}
       </Typography>
-      <Typography
-        component="span"
-        sx={{
-          color: 'text.primary',
-          fontSize: { xs: 11, sm: 12 },
-          fontWeight: 650,
-        }}
-      >
+      <Typography component="span" sx={sharedDetailPropertyValueSx}>
         {children}
       </Typography>
-    </div>
+    </Box>
   )
 }
 

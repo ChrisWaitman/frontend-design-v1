@@ -2,6 +2,23 @@ import { Box, Button, Chip, Paper, Typography } from '@mui/material'
 import { ArrowLeft, CalendarDays, FileText } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
+import {
+  sharedBackButtonSx,
+  sharedDetailHeadingSx,
+  sharedDetailPropertyGridSx,
+  sharedDetailPropertyLabelSx,
+  sharedDetailPropertySx,
+  sharedDetailPropertyValueSx,
+  sharedDetailSectionSx,
+  sharedDetailSectionHeadingSx,
+  sharedDetailTitleSx,
+  sharedPageDescriptionSx,
+  sharedPageKickerSx,
+  sharedPanelSx,
+  sharedSectionIconSx,
+  sharedSectionTitleSx,
+  sharedStatusChipSx,
+} from '../../components/sharedSx'
 import { customerSalesInvoices, vendorInvoices } from './data/invoices'
 import type { InvoiceKind, InvoiceRecord } from './types'
 import { formatDate } from './utils'
@@ -30,22 +47,22 @@ export function DetailPage({ kind }: DetailPageProps) {
 
   if (!invoice) {
     return (
-      <section>
+      <Box component="section" sx={{ ...sharedPanelSx, p: 3 }}>
         <Button
           component={RouterLink}
           startIcon={<ArrowLeft aria-hidden="true" size={16} />}
-          sx={{ mb: 2, color: 'text.secondary', textTransform: 'none' }}
+          sx={{ ...sharedBackButtonSx, mb: 2 }}
           to={collectionPath}
         >
           Back to invoices
         </Button>
-        <Typography component="h1" sx={{ fontSize: 28, fontWeight: 650 }}>
+        <Typography component="h1" sx={sharedDetailTitleSx}>
           Invoice not found
         </Typography>
-        <Typography component="p" sx={{ color: 'text.secondary' }}>
+        <Typography component="p" sx={sharedPageDescriptionSx}>
           This invoice is not in the example dataset.
         </Typography>
-      </section>
+      </Box>
     )
   }
 
@@ -56,91 +73,49 @@ export function DetailPage({ kind }: DetailPageProps) {
       <Button
         component={RouterLink}
         startIcon={<ArrowLeft aria-hidden="true" size={16} />}
-        sx={{
-          mb: 2.5,
-          ml: -1,
-          color: 'text.secondary',
-          fontSize: 11,
-          textTransform: 'none',
-        }}
+        sx={sharedBackButtonSx}
         to={collectionPath}
       >
         Back to{' '}
         {isCustomerSales ? 'customer sales invoices' : 'vendor invoices'}
       </Button>
 
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: 2,
-          mb: 3,
-        }}
-      >
+      <Box sx={sharedDetailHeadingSx}>
         <Box>
-          <Typography
-            component="p"
-            sx={{
-              mb: 0.875,
-              color: 'primary.main',
-              fontSize: 11,
-              fontWeight: 750,
-            }}
-          >
+          <Typography component="p" sx={sharedPageKickerSx}>
             {isCustomerSales ? 'Customer Sales Invoice' : 'Vendor Invoice'}
           </Typography>
-          <Typography
-            component="h1"
-            sx={{
-              m: 0,
-              color: 'text.primary',
-              fontSize: { xs: 27, sm: 34 },
-              fontWeight: 650,
-              letterSpacing: '-1px',
-            }}
-          >
+          <Typography component="h1" sx={sharedDetailTitleSx}>
             {invoice.number}
           </Typography>
         </Box>
-        <Chip label={invoice.status} size="small" />
+        <Chip
+          label={invoice.status}
+          size="small"
+          sx={{
+            ...sharedStatusChipSx,
+            bgcolor: 'background.default',
+            color: 'text.secondary',
+          }}
+        />
       </Box>
 
       <Paper
         variant="outlined"
         sx={{
+          ...sharedDetailSectionSx,
           maxWidth: 800,
-          p: { xs: 2, sm: 3 },
-          borderColor: 'divider',
-          bgcolor: 'background.paper',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 1.5,
-            pb: 2.5,
-            borderBottom: 1,
-            borderColor: 'divider',
-          }}
-        >
-          <FileText aria-hidden="true" size={20} />
-          <Typography
-            component="h2"
-            sx={{ m: 0, fontSize: 14, fontWeight: 700 }}
-          >
+        <Box sx={sharedDetailSectionHeadingSx}>
+          <Box component="span" sx={sharedSectionIconSx}>
+            <FileText aria-hidden="true" size={17} />
+          </Box>
+          <Typography component="h2" sx={sharedSectionTitleSx}>
             Invoice details
           </Typography>
         </Box>
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: 3,
-            pt: 3,
-          }}
-        >
+        <Box sx={sharedDetailPropertyGridSx}>
           <DetailProperty label={isCustomerSales ? 'Customer' : 'Vendor'}>
             <Box
               component={RouterLink}
@@ -182,17 +157,11 @@ interface DetailPropertyProps {
 
 function DetailProperty({ label, children }: DetailPropertyProps) {
   return (
-    <Box>
-      <Typography
-        component="p"
-        sx={{ m: 0, mb: 0.75, color: 'text.secondary', fontSize: 11 }}
-      >
+    <Box sx={sharedDetailPropertySx}>
+      <Typography component="p" sx={sharedDetailPropertyLabelSx}>
         {label}
       </Typography>
-      <Typography
-        component="div"
-        sx={{ color: 'text.primary', fontSize: 13, fontWeight: 650 }}
-      >
+      <Typography component="div" sx={sharedDetailPropertyValueSx}>
         {children}
       </Typography>
     </Box>
